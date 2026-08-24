@@ -68,7 +68,7 @@ afterEach(() => {
 test("renders updated projects in the requested order", () => {
   render(<App />);
 
-  expect(screen.getByText("6 projects")).toBeInTheDocument();
+  expect(screen.getByText("7 projects")).toBeInTheDocument();
 
   const projectsSection = screen.getByRole("heading", { name: "Projects" }).closest("section");
   expect(projectsSection).not.toBeNull();
@@ -78,6 +78,7 @@ test("renders updated projects in the requested order", () => {
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
+    "Bank Sampah Desa Sindangheula",
     "Yulia APP",
     "Hibiscus Efsya Accounting, POS & Inventory App",
     "Hibiscusefsya Landingpage",
@@ -107,6 +108,25 @@ test("renders a project detail page from a project hash", () => {
   expect(screen.getByRole("img")).toHaveAttribute(
     "src",
     "/Hibiscusefsya Landingpage/detail-project/1.png"
+  );
+});
+
+test("renders Bank Sampah Desa Sindangheula details from its project hash", () => {
+  window.location.hash = "#project-7";
+  render(<App />);
+
+  expect(
+    screen.getByRole("heading", { name: "Bank Sampah Desa Sindangheula" })
+  ).toBeInTheDocument();
+  expect(screen.getByText("Digital Waste Bank Management Platform")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /visit project/i })).toHaveAttribute(
+    "href",
+    "https://github.com/Faizpi/banksampahsindangheula"
+  );
+  expect(screen.getAllByRole("img")).toHaveLength(2);
+  expect(screen.getAllByRole("img")[0]).toHaveAttribute(
+    "src",
+    "/Bank Sampah Desa Sindangheula/detail-project/1.png"
   );
 });
 

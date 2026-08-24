@@ -3,6 +3,20 @@ import { ArrowUpRight } from "lucide-react";
 
 export const PROJECTS = [
   {
+    id: 7,
+    year: "2026",
+    image: `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/thumbnail.png`,
+    gallery: [
+      `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/detail-project/1.png`,
+      `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/detail-project/2.png`,
+    ],
+    title: "Bank Sampah Desa Sindangheula",
+    subtitle: "Digital Waste Bank Management Platform",
+    desc: "Platform bank sampah digital untuk mencatat setoran dan saldo warga, mengelola penjemputan terjadwal, harga sampah, riwayat transaksi, serta bukti digital terverifikasi dalam satu layanan desa yang transparan.",
+    tags: ["Livewire", "Filament", "Laravel", "MySQL"],
+    link: "https://github.com/Faizpi/banksampahsindangheula",
+  },
+  {
     id: 6,
     year: "2026",
     image: `${process.env.PUBLIC_URL}/Yulia APP/thumbnail.png`,
