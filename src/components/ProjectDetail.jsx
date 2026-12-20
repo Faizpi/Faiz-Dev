@@ -157,7 +157,7 @@ export default function ProjectDetail({ project }) {
           role="dialog"
           aria-modal="true"
           aria-label={t.imageCaption(project.title, lightboxIndex + 1)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="backdrop-fade fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div

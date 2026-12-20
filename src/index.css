@@ -5,6 +5,14 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-liquid: 460ms linear(
+    0, 0.009 1.6%, 0.036 3.2%, 0.078 4.8%, 0.134 6.5%,
+    0.262 9.8%, 0.398 13.2%, 0.531 16.7%, 0.651 20.3%,
+    0.754 24%, 0.838 27.8%, 0.904 31.8%, 0.952 36%,
+    0.985 40.5%, 1.006 45.5%, 1.016 51.5%, 1.014 60%,
+    1.005 74%, 1
+  );
   --c-bg: #111111;
   --c-surface: #181818;
   --c-nav-glass: rgba(24, 24, 24, 0.86);
@@ -88,7 +96,7 @@
 .editorial-surface {
   background-color: var(--c-surface);
   box-shadow: var(--sh-surface);
-  transition: box-shadow 200ms ease, background-color 200ms ease;
+  transition: box-shadow 360ms var(--ease-fluid), background-color 360ms var(--ease-fluid);
 }
 
 .editorial-surface-interactive:hover {
@@ -97,46 +105,84 @@
 
 .sticky-nav-stuck {
   background-color: var(--c-nav-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow: var(--sh-surface-hover);
 }
 
 .sliding-pill {
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 180ms ease;
+    transform var(--spring-liquid),
+    width var(--spring-liquid),
+    opacity 280ms var(--ease-fluid),
+    background-color 320ms var(--ease-fluid);
+  will-change: transform, width;
 }
 
 @keyframes panel-enter {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(6px);
+    filter: blur(8px);
+    transform: translateY(5px) scale(0.992);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
   }
 }
 
 .panel-enter {
-  animation: panel-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: panel-enter 400ms var(--ease-fluid) both;
+}
+
+@keyframes list-fluid {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.list-fluid {
+  animation: list-fluid 320ms var(--ease-fluid) both;
 }
 
 @keyframes modal-pop {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.96);
+    filter: blur(8px);
+    transform: scale(0.95);
   }
-  to {
+  100% {
     opacity: 1;
+    filter: blur(0px);
     transform: scale(1);
   }
 }
 
 .modal-pop {
-  animation: modal-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modal-pop 340ms var(--ease-fluid) both;
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+.backdrop-fade {
+  animation: backdrop-fade 300ms var(--ease-fluid) both;
 }
 
 .editorial-divide > :not([hidden]) ~ :not([hidden]) {
@@ -145,7 +191,7 @@
 
 .row-list .row-item {
   border-top: 1px solid var(--c-border);
-  transition: opacity 200ms ease, background-color 200ms ease;
+  transition: opacity 340ms var(--ease-fluid), background-color 340ms var(--ease-fluid);
 }
 
 .row-list .row-item:first-child {

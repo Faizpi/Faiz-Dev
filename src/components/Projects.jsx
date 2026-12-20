@@ -78,7 +78,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setCategory(key)}
                 aria-pressed={active}
-                className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97]"
+                className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ease-out active:scale-[0.96]"
                 style={{
                   backgroundColor: active ? "var(--c-pill-bg)" : "var(--c-chip)",
                   color: active ? "var(--c-pill-text)" : "var(--c-text)",
@@ -107,7 +107,7 @@ export default function Projects() {
         ) : (
           <ul
             key={category}
-            className="row-list panel-enter mt-4"
+            className="row-list list-fluid mt-4"
             onMouseLeave={handleRowLeave}
           >
             {filteredProjects.map((project) => {
@@ -140,7 +140,7 @@ export default function Projects() {
                             src={project.image}
                             alt=""
                             aria-hidden="true"
-                            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.04]"
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                           />
                         </div>
                       )}

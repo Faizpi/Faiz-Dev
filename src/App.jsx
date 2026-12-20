@@ -150,7 +150,7 @@ function PortfolioShell() {
           <div ref={navSentinelRef} className="mt-8 h-px w-full" aria-hidden="true" />
 
           <nav
-            className={`sticky top-3 z-30 -mx-1.5 rounded-2xl p-1.5 transition-[background-color,box-shadow] duration-200 ${
+            className={`sticky top-3 z-30 -mx-1.5 rounded-2xl p-1.5 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
               isNavStuck ? "sticky-nav-stuck" : ""
             }`}
             aria-label={t.tabs.ariaLabel}
@@ -189,7 +189,7 @@ function PortfolioShell() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => selectTab(key)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className="relative z-10 min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 active:scale-[0.98] sm:px-4"
+                    className="relative z-10 min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-sm font-medium transition-[color,transform] duration-300 active:scale-[0.97] sm:px-4"
                     style={{
                       backgroundColor:
                         selected && !pillStyle.ready ? "var(--c-pill-bg)" : "transparent",
