@@ -99,11 +99,12 @@ const translations = {
           title: "Freelance Web & Mobile Developer",
           company: "Self-Employed · Remote",
           bullets: [
+            "Built Super Camp Banten Merebut Garuda (supercamp.prov-banten.id), Bank Sampah Desa Sindangheula (Laravel, Livewire, Filament), and automated GIS Limbah Jakarta 2023-2025 spatial mapping in ArcGIS Pro & Python.",
             "Built Hibiscus Efsya Accounting, POS & Inventory across web and mobile using Laravel and Flutter with multi-warehouse RBAC and financial reporting.",
             "Delivered Hibiscusefsya company profile and online bodycare catalog integrated with a Laravel CMS admin panel.",
             "Built Yulia APP for PLN outsourced workforce attendance, overtime, and SPPD tracking, plus Amara Baby Shop mobile POS with Firebase.",
           ],
-          tags: ["Flutter", "Laravel", "React", "Firebase"],
+          tags: ["Flutter", "Laravel", "React", "ArcGIS Pro"],
         },
         {
           logo: "SIK.png",
@@ -160,7 +161,7 @@ const translations = {
         {
           logo: "HMIF.png",
           alt: "HMIF Untirta Logo",
-          period: "Mar 2025 - Present",
+          period: "Mar 2025 - Apr 2026",
           title: "Communications & Information Department",
           institution: "Informatics Student Association (HMIF), Universitas Sultan Ageng Tirtayasa",
           bullets: [
@@ -335,11 +336,12 @@ const translations = {
           title: "Freelance Web & Mobile Developer",
           company: "Independen · Remote",
           bullets: [
+            "Membangun Super Camp Banten Merebut Garuda (supercamp.prov-banten.id), Bank Sampah Desa Sindangheula (Laravel, Livewire, Filament), serta otomasi pemetaan spasial GIS Limbah Jakarta 2023-2025 dengan ArcGIS Pro & Python.",
             "Membangun Hibiscus Efsya Accounting, POS & Inventory lintas web dan mobile menggunakan Laravel dan Flutter dengan RBAC multi-gudang serta laporan keuangan.",
             "Merilis landing page dan katalog produk bodycare Hibiscusefsya yang terintegrasi dengan admin panel CMS Laravel.",
             "Mengembangkan Yulia APP untuk absensi, lembur, dan SPPD tenaga alih daya PLN, serta aplikasi POS mobile Amara Baby Shop dengan Firebase.",
           ],
-          tags: ["Flutter", "Laravel", "React", "Firebase"],
+          tags: ["Flutter", "Laravel", "React", "ArcGIS Pro"],
         },
         {
           logo: "SIK.png",
@@ -396,7 +398,7 @@ const translations = {
         {
           logo: "HMIF.png",
           alt: "Logo HMIF Untirta",
-          period: "Mar 2025 - Sekarang",
+          period: "Mar 2025 - Apr 2026",
           title: "Departemen Komunikasi dan Informasi",
           institution: "Himpunan Mahasiswa Informatika (HMIF), Universitas Sultan Ageng Tirtayasa",
           bullets: [
