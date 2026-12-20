@@ -2,6 +2,54 @@ const PUBLIC = process.env.PUBLIC_URL || "";
 
 export const PROJECTS = [
   {
+    id: 13,
+    year: "2026",
+    org: "Pemprov Banten",
+    category: "web",
+    image: `${PUBLIC}/Banten Supercamp/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Banten Supercamp/detail-project/1.png`,
+      `${PUBLIC}/Banten Supercamp/detail-project/2.png`,
+      `${PUBLIC}/Banten Supercamp/detail-project/3.png`,
+      `${PUBLIC}/Banten Supercamp/detail-project/4.png`,
+    ],
+    title: "Super Camp Banten Merebut Garuda",
+    subtitle: {
+      en: "Real-Time Scholarship Readiness & Mentorship Monitoring Platform",
+      id: "Dashboard Pemantauan Kesiapan Beasiswa & Mentorship Provinsi Banten",
+    },
+    desc: {
+      en: "Integrated real-time monitoring portal for Banten Province's flagship global scholarship mentorship program. Evaluates top high-school cohorts across four independent axes: deterministic Scholarship Readiness Score (SRS) over 8 weighted components, Health Status & Early Warning System (EWS) with SLA alerts, Application Stage tracking, and Final Sprint support. Includes a 6-month structured roadmap, encrypted mentor document vault with audit trail, and downloadable mentorship guides.",
+      id: "Portal pemantauan terpadu real-time untuk program mentorship beasiswa luar negeri Super Camp Banten Merebut Garuda. Mengukur kesiapan siswa terbaik Banten melalui empat sumbu independen: Scholarship Readiness Score (SRS) 8 komponen berbobot, Health Status & Early Warning System (EWS) berbasis SLA, pelacakan tahap aplikasi kampus, dan Final Sprint. Dilengkapi roadmap 6 bulan, brankas dokumen mentor terenkripsi dengan audit trail, serta pustaka panduan mentorship.",
+    },
+    tags: ["Laravel", "Tailwind CSS", "Monitoring Dashboard", "MySQL"],
+    link: "https://supercamp.prov-banten.id",
+  },
+  {
+    id: 12,
+    year: "2026",
+    org: "Antigravity MCP Plugin",
+    category: "tools",
+    image: `${PUBLIC}/Office Previewer/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Office Previewer/detail-project/1.png`,
+      `${PUBLIC}/Office Previewer/detail-project/2.png`,
+      `${PUBLIC}/Office Previewer/detail-project/3.png`,
+      `${PUBLIC}/Office Previewer/detail-project/4.png`,
+    ],
+    title: "Office Previewer for Antigravity",
+    subtitle: {
+      en: "Local Word, Excel, PDF & PowerPoint MCP App Plugin",
+      id: "Plugin MCP App Pratinjau Word, Excel, PDF & PowerPoint Lokal",
+    },
+    desc: {
+      en: "MCP App plugin for Google Antigravity that previews local Microsoft Word (.docx/.doc/.rtf), Excel/CSV (.xlsx/.xls/.csv/.tsv), PDF, and PowerPoint (.pptx/.ppt) files directly inside the sidepanel or full-page studio. Built with Python, PyMuPDF, and Windows Office COM rendering, featuring automatic recent-file recommendations, local folder browser, native Windows file picker, multi-sheet tables, text search highlights, and Light/Dark themes.",
+      id: "Plugin MCP App untuk Google Antigravity guna membuka dan membaca berkas lokal Microsoft Word (.docx/.doc/.rtf), Excel/CSV (.xlsx/.xls/.csv/.tsv), PDF, dan PowerPoint (.pptx/.ppt) langsung di sidepanel atau studio layar penuh. Dibangun dengan Python, PyMuPDF, dan render Office COM Windows, lengkap dengan rekomendasi berkas terbaru di PC, penjelajah folder lokal, pemilih berkas native Windows, pencarian teks, serta tema terang dan gelap.",
+    },
+    tags: ["Python", "MCP App", "JavaScript", "PyMuPDF", "Windows COM"],
+    link: "https://github.com/Faizpi/officepreviewer-antigravity",
+  },
+  {
     id: 11,
     year: "2026",
     org: "Personal Product",
@@ -162,7 +210,6 @@ export const PROJECTS = [
       id: "Aplikasi web dan mobile untuk mengelola akuntansi dan operasional bisnis, meliputi penjualan, invoice, piutang, pembelian, hutang, biaya, kas dan bank, stok multi-gudang, stock opname, serta produk dengan batch dan tanggal kedaluwarsa. Menyediakan laporan neraca, laba rugi, arus kas, buku besar, jurnal, dan neraca saldo, lengkap dengan approval multi-role, kunjungan sales, export laporan, dan dokumen siap cetak atau thermal-ready.",
     },
     tags: ["Laravel", "MySQL", "Flutter", "REST API"],
-    link: "https://github.com/Faizpi/",
   },
   {
     id: 2,

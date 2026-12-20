@@ -225,7 +225,7 @@ export default function Experience() {
         >
           {t.sectionWorkExperience}
         </h2>
-        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <ul className="editorial-divide mt-3">
           {t.work.map((item, idx) => (
             <TimelineItem
               key={idx}
@@ -249,7 +249,7 @@ export default function Experience() {
         >
           {t.sectionEducation}
         </h2>
-        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <ul className="editorial-divide mt-3">
           {t.education.map((item, idx) => (
             <TimelineItem
               key={idx}
@@ -272,7 +272,7 @@ export default function Experience() {
         >
           {t.sectionOrganizations}
         </h2>
-        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <ul className="editorial-divide mt-3">
           {t.organizations.map((item, idx) => (
             <TimelineItem
               key={idx}
@@ -301,7 +301,7 @@ export default function Experience() {
           </span>
         </div>
 
-        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <ul className="editorial-divide mt-3">
           {visibleCerts.map((item, idx) => (
             <TimelineItem
               key={`${item.institution}-${idx}`}

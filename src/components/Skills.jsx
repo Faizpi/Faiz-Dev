@@ -55,12 +55,11 @@ export default function Skills() {
           {t.stackHeading}
         </h2>
 
-        <dl className="mt-4 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <dl className="editorial-divide mt-4">
           {t.groups.map((group) => (
             <div
               key={group.label}
               className="grid gap-2.5 py-3.5 sm:grid-cols-[150px_1fr] sm:items-center sm:gap-4"
-              style={{ borderColor: "var(--c-border)" }}
             >
               <dt className="text-sm font-medium" style={{ color: "var(--c-heading)" }}>
                 {group.label}

@@ -6,7 +6,7 @@ import PROJECTS from "../data/projects";
 
 export { PROJECTS };
 
-const CATEGORIES = ["all", "mobile", "web", "gis"];
+const CATEGORIES = ["all", "mobile", "web", "tools", "gis"];
 
 export default function Projects() {
   const { lang } = useLang();
@@ -78,7 +78,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setCategory(key)}
                 aria-pressed={active}
-                className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
+                className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97]"
                 style={{
                   backgroundColor: active ? "var(--c-pill-bg)" : "var(--c-chip)",
                   color: active ? "var(--c-pill-text)" : "var(--c-text)",
@@ -105,7 +105,11 @@ export default function Projects() {
             </button>
           </div>
         ) : (
-          <ul className="row-list mt-4" onMouseLeave={handleRowLeave}>
+          <ul
+            key={category}
+            className="row-list panel-enter mt-4"
+            onMouseLeave={handleRowLeave}
+          >
             {filteredProjects.map((project) => {
               const subtitle =
                 typeof project.subtitle === "string"
@@ -122,7 +126,7 @@ export default function Projects() {
                   <div className="flex items-start justify-between gap-3 py-4">
                     <a
                       href={`#project-${project.id}`}
-                      className="group flex min-w-0 flex-1 items-start gap-3.5 rounded-lg py-0.5 text-left"
+                      className="group flex min-w-0 flex-1 items-start gap-3.5 rounded-lg py-0.5 text-left transition-transform duration-150 active:scale-[0.995]"
                     >
                       {project.image && (
                         <div
@@ -136,7 +140,7 @@ export default function Projects() {
                             src={project.image}
                             alt=""
                             aria-hidden="true"
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.04]"
                           />
                         </div>
                       )}
@@ -169,7 +173,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title} external link`}
-                          className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors"
+                          className="group/ext flex h-11 w-11 items-center justify-center rounded-lg transition-colors active:scale-95"
                           style={{ color: "var(--c-muted)" }}
                           onMouseEnter={(e) => {
                             e.currentTarget.style.backgroundColor = "var(--c-hover)";
@@ -180,7 +184,11 @@ export default function Projects() {
                             e.currentTarget.style.color = "var(--c-muted)";
                           }}
                         >
-                          <ArrowUpRight size={17} aria-hidden="true" />
+                          <ArrowUpRight
+                            size={17}
+                            aria-hidden="true"
+                            className="transition-transform duration-150 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5"
+                          />
                         </a>
                       )}
                     </div>
@@ -219,12 +227,11 @@ export default function Projects() {
         >
           {t.whatIBuildHeading}
         </h2>
-        <dl className="mt-4 divide-y" style={{ borderColor: "var(--c-border)" }}>
+        <dl className="editorial-divide mt-4">
           {t.capabilities.map((item) => (
             <div
               key={item.title}
               className="grid gap-1 py-3.5 sm:grid-cols-[190px_1fr] sm:gap-4"
-              style={{ borderColor: "var(--c-border)" }}
             >
               <dt className="text-sm font-medium" style={{ color: "var(--c-heading)" }}>
                 {item.title}

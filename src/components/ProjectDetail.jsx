@@ -161,14 +161,14 @@ export default function ProjectDetail({ project }) {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-h-[90vh] max-w-5xl"
+            className="modal-pop relative max-h-[90vh] max-w-5xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label={t.closeLightbox}
-              className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-lg bg-white/15 text-white transition-colors hover:bg-white/25"
+              className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-lg bg-white/15 text-white transition-colors hover:bg-white/25 active:scale-95"
             >
               <X size={20} aria-hidden="true" />
             </button>

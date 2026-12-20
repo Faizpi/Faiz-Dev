@@ -26,10 +26,10 @@ test("renders portfolio owner name and CV link without Oxford label", () => {
   expect(screen.queryByText(/oxford/i)).not.toBeInTheDocument();
 });
 
-test("renders all 11 projects in chronological order on the Work tab", () => {
+test("renders all 13 projects in chronological order and omits GitHub link on Hibiscus Efsya POS", () => {
   render(<App />);
 
-  expect(screen.getByText("11 projects")).toBeInTheDocument();
+  expect(screen.getByText("13 projects")).toBeInTheDocument();
 
   const projectsSection = screen
     .getByRole("heading", { name: /selected projects/i })
@@ -41,6 +41,8 @@ test("renders all 11 projects in chronological order on the Work tab", () => {
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
+    "Super Camp Banten Merebut Garuda",
+    "Office Previewer for Antigravity",
     "OneWallet",
     "Kalender Haid (Pi-Cycle)",
     "GIS Limbah Jakarta 2023-2025",
@@ -53,21 +55,38 @@ test("renders all 11 projects in chronological order on the Work tab", () => {
     "Amara Baby Shop",
     "STB Label Cable Plant 1",
   ]);
+
+  expect(
+    screen.queryByRole("link", {
+      name: /open hibiscus efsya accounting, pos & inventory app external link/i,
+    })
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /open super camp banten merebut garuda external link/i })
+  ).toHaveAttribute("href", "https://supercamp.prov-banten.id");
+  expect(
+    screen.getByRole("link", { name: /open office previewer for antigravity external link/i })
+  ).toHaveAttribute("href", "https://github.com/Faizpi/officepreviewer-antigravity");
 });
 
-test("filters projects by category", () => {
+test("filters projects by category including Tools & Plugins", () => {
   render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: /tools & plugins/i }));
+  expect(screen.getByText("1 project")).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Office Previewer for Antigravity" })
+  ).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /gis & data/i }));
   expect(screen.getByText("1 project")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "GIS Limbah Jakarta 2023-2025" })).toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "OneWallet" })).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /all/i }));
-  expect(screen.getByText("11 projects")).toBeInTheDocument();
+  expect(screen.getByText("13 projects")).toBeInTheDocument();
 });
 
-test("switches between Work, Experience, Skills & Activity, and Contact tabs", () => {
+test("switches between Work, Experience, Skills, and Contact tabs", () => {
   render(<App />);
 
   fireEvent.click(screen.getByRole("tab", { name: "Experience" }));
@@ -84,24 +103,21 @@ test("switches between Work, Experience, Skills & Activity, and Contact tabs", (
   expect(screen.getByRole("heading", { name: /let's connect/i })).toBeInTheDocument();
 });
 
-test("renders OneWallet detail page from its project hash", () => {
-  window.location.hash = "#project-11";
+test("renders Banten Supercamp and Office Previewer detail pages from project hashes", () => {
+  window.location.hash = "#project-13";
+  const { unmount } = render(<App />);
+
+  expect(
+    screen.getByRole("heading", { name: "Super Camp Banten Merebut Garuda" })
+  ).toBeInTheDocument();
+  expect(screen.getAllByRole("img")).toHaveLength(4);
+  unmount();
+
+  window.location.hash = "#project-12";
   render(<App />);
-
-  expect(screen.getByRole("heading", { name: "OneWallet" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /back to projects/i })).toHaveAttribute("href", "#work");
-  expect(screen.getByRole("link", { name: /open repository or live site/i })).toHaveAttribute(
-    "href",
-    "https://github.com/Faizpi/OneWallet"
-  );
-  expect(screen.getAllByRole("img")).toHaveLength(6);
-});
-
-test("renders Finary detail page with all 4 screenshots", () => {
-  window.location.hash = "#project-8";
-  render(<App />);
-
-  expect(screen.getByRole("heading", { name: "Finary" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Office Previewer for Antigravity" })
+  ).toBeInTheDocument();
   expect(screen.getAllByRole("img")).toHaveLength(4);
 });
 

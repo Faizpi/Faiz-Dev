@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Intro from "./components/Intro/Intro";
 import Projects, { PROJECTS } from "./components/Projects";
 import Experience from "./components/Experience";
@@ -34,7 +34,10 @@ function PortfolioShell() {
   const t = translations[lang];
   const [selectedProjectId, setSelectedProjectId] = useState(() => parseHash().projectId);
   const [activeTab, setActiveTab] = useState(() => parseHash().tab || "work");
+  const [isNavStuck, setIsNavStuck] = useState(false);
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
   const tabRefs = useRef({});
+  const navSentinelRef = useRef(null);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -51,10 +54,52 @@ function PortfolioShell() {
 
   const selectedProject = PROJECTS.find(({ id }) => id === selectedProjectId);
 
+  const measurePill = useCallback(() => {
+    const activeEl = tabRefs.current[activeTab];
+    if (!activeEl) return;
+    setPillStyle({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: activeEl.offsetWidth > 0,
+    });
+  }, [activeTab]);
+
+  useLayoutEffect(() => {
+    if (selectedProject) return undefined;
+    measurePill();
+    window.addEventListener("resize", measurePill);
+    return () => window.removeEventListener("resize", measurePill);
+  }, [measurePill, lang, selectedProject]);
+
+  useEffect(() => {
+    if (selectedProject) {
+      setIsNavStuck(false);
+      return undefined;
+    }
+
+    const sentinel = navSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsNavStuck(!entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: "-12px 0px 0px 0px" }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [selectedProject]);
+
   const selectTab = (key) => {
     setActiveTab(key);
     if (window.location.hash && window.location.hash !== `#${key}`) {
       window.history.replaceState(null, "", `#${key}`);
+    }
+    if (isNavStuck && navSentinelRef.current) {
+      const top = navSentinelRef.current.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   };
 
@@ -92,17 +137,42 @@ function PortfolioShell() {
       </a>
 
       {selectedProject ? (
-        <ProjectDetail project={selectedProject} />
+        <div key={`project-${selectedProject.id}`} className="panel-enter">
+          <ProjectDetail project={selectedProject} />
+        </div>
       ) : (
-        <div className="mx-auto max-w-[720px] px-5 pt-10 pb-8 sm:px-6 sm:pt-16">
+        <div
+          key="portfolio-home"
+          className="panel-enter mx-auto max-w-[720px] px-5 pt-10 pb-8 sm:px-6 sm:pt-16"
+        >
           <Intro />
 
-          <nav className="mt-8" aria-label={t.tabs.ariaLabel}>
+          <div ref={navSentinelRef} className="mt-8 h-px w-full" aria-hidden="true" />
+
+          <nav
+            className={`sticky top-3 z-30 -mx-1.5 rounded-2xl p-1.5 transition-[background-color,box-shadow] duration-200 ${
+              isNavStuck ? "sticky-nav-stuck" : ""
+            }`}
+            aria-label={t.tabs.ariaLabel}
+            data-stuck={isNavStuck ? "true" : "false"}
+          >
             <div
               role="tablist"
               aria-label={t.tabs.ariaLabel}
-              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1"
+              className="no-scrollbar relative flex items-center gap-1 overflow-x-auto"
             >
+              {pillStyle.ready && (
+                <span
+                  aria-hidden="true"
+                  className="sliding-pill pointer-events-none absolute top-0 bottom-0 left-0 rounded-xl"
+                  style={{
+                    width: `${pillStyle.width}px`,
+                    transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                    backgroundColor: "var(--c-pill-bg)",
+                  }}
+                />
+              )}
+
               {TAB_KEYS.map((key, index) => {
                 const selected = activeTab === key;
                 return (
@@ -119,9 +189,10 @@ function PortfolioShell() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => selectTab(key)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className="min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors sm:px-4"
+                    className="relative z-10 min-h-[44px] shrink-0 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 active:scale-[0.98] sm:px-4"
                     style={{
-                      backgroundColor: selected ? "var(--c-pill-bg)" : "transparent",
+                      backgroundColor:
+                        selected && !pillStyle.ready ? "var(--c-pill-bg)" : "transparent",
                       color: selected ? "var(--c-pill-text)" : "var(--c-muted)",
                     }}
                   >
@@ -132,25 +203,38 @@ function PortfolioShell() {
             </div>
           </nav>
 
-          <main id="main-content" className="mt-6">
+          <main id="main-content" className="mt-5">
             {activeTab === "work" && (
-              <div id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+              <div
+                key="panel-work"
+                id="panel-work"
+                role="tabpanel"
+                aria-labelledby="tab-work"
+                className="panel-enter"
+              >
                 <Projects />
               </div>
             )}
 
             {activeTab === "experience" && (
-              <div id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
+              <div
+                key="panel-experience"
+                id="panel-experience"
+                role="tabpanel"
+                aria-labelledby="tab-experience"
+                className="panel-enter"
+              >
                 <Experience />
               </div>
             )}
 
             {activeTab === "skills" && (
               <div
+                key="panel-skills"
                 id="panel-skills"
                 role="tabpanel"
                 aria-labelledby="tab-skills"
-                className="space-y-6"
+                className="panel-enter space-y-6"
               >
                 <Skills />
                 <GitHubContributions />
@@ -158,7 +242,13 @@ function PortfolioShell() {
             )}
 
             {activeTab === "contact" && (
-              <div id="panel-contact" role="tabpanel" aria-labelledby="tab-contact">
+              <div
+                key="panel-contact"
+                id="panel-contact"
+                role="tabpanel"
+                aria-labelledby="tab-contact"
+                className="panel-enter"
+              >
                 <Links />
               </div>
             )}

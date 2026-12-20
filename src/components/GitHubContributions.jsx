@@ -148,7 +148,7 @@ export default function GitHubContributions() {
               type="button"
               onClick={() => setSelectedYear(year)}
               aria-pressed={isSelected}
-              className="min-h-[44px] sm:min-h-[34px] rounded-lg px-3 py-1 font-mono text-xs font-medium tabular-nums transition-colors"
+              className="min-h-[44px] sm:min-h-[34px] rounded-lg px-3 py-1 font-mono text-xs font-medium tabular-nums transition-all duration-200 active:scale-[0.97]"
               style={{
                 backgroundColor: isSelected ? "var(--c-pill-bg)" : "var(--c-chip)",
                 color: isSelected ? "var(--c-pill-text)" : "var(--c-text)",
