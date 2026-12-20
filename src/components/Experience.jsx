@@ -1,423 +1,331 @@
 import { useState } from "react";
-import Reveal from "./Reveal";
-import { GraduationCap, Users, Briefcase, Award } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import translations from "../context/translations";
+
+const PUBLIC = process.env.PUBLIC_URL || "";
+
+const CERTIFICATIONS = [
+  {
+    year: "May 2026",
+    logo: `${PUBLIC}/idccamp.png`,
+    institution: "AI Multi-platform App Developer Expert",
+    subtitle: "IDCamp Indosat Ooredoo Hutchison",
+    skills: ["Flutter", "AI", "Multi-platform"],
+  },
+  {
+    year: "May 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Back-End Pemula dengan JavaScript",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Back-End Web Development"],
+  },
+  {
+    year: "Apr 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Fundamental Aplikasi Web dengan React",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Web Application Development", "React.js"],
+  },
+  {
+    year: "Apr 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Membuat Aplikasi Web dengan React",
+    subtitle: "Dicoding Indonesia",
+    skills: ["React.js"],
+  },
+  {
+    year: "Apr 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Membuat Front-End Web untuk Pemula",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Front-End Development"],
+  },
+  {
+    year: "Mar 2026",
+    logo: `${PUBLIC}/idccamp.png`,
+    institution: "AI Multi-platform App Developer Intermediate",
+    subtitle: "IDCamp Indosat Ooredoo Hutchison",
+    skills: ["Flutter", "AI", "Multi-platform"],
+  },
+  {
+    year: "Mar 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Dasar Pemrograman JavaScript",
+    subtitle: "Dicoding Indonesia",
+    skills: ["JavaScript"],
+  },
+  {
+    year: "Feb 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Dasar Pemrograman Web",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Web Development"],
+  },
+  {
+    year: "Feb 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Dasar Cloud dan Gen AI di AWS",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Generative AI", "Cloud Computing"],
+  },
+  {
+    year: "Feb 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Pengenalan ke Logika Pemrograman (Programming Logic 101)",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Logic Programming"],
+  },
+  {
+    year: "Feb 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Software Engineering"],
+  },
+  {
+    year: "Feb 2026",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Fundamental Aplikasi Flutter",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Flutter", "Mobile Application Development"],
+  },
+  {
+    year: "Oct 2025",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Membuat Aplikasi Flutter untuk Pemula",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Flutter", "Responsive"],
+  },
+  {
+    year: "Sep 2025",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Belajar Dasar AI",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Machine Learning", "Deep Learning"],
+  },
+  {
+    year: "Sep 2025",
+    logo: `${PUBLIC}/dicoding.png`,
+    institution: "Memulai Pemrograman dengan Dart",
+    subtitle: "Dicoding Indonesia",
+    skills: ["Dart", "Object-Oriented Programming"],
+  },
+  {
+    year: "Feb 2025",
+    logo: "https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png",
+    institution: "Fundamentals of Analytics on AWS",
+    subtitle: "Amazon Web Services (AWS)",
+    skills: ["Data Lakes", "Data Analytics", "AWS Services"],
+  },
+  {
+    year: "Jan 2025",
+    logo: `${PUBLIC}/Udemy.png`,
+    institution: "The Complete 2024 Web Development Bootcamp",
+    subtitle: "Udemy",
+    skills: ["HTML", "CSS", "JavaScript", "Node.js", "React.js"],
+  },
+  {
+    year: "Jan 2025",
+    logo: `${PUBLIC}/Udemy.png`,
+    institution: "Front-End Web Developer Bootcamp",
+    subtitle: "Udemy",
+    skills: ["Frontend Development", "Modern Tools"],
+  },
+  {
+    year: "Dec 2024",
+    logo: `${PUBLIC}/Udemy.png`,
+    institution: "Basics of Database Design & Development",
+    subtitle: "Udemy",
+    skills: ["Database", "ERD", "Normalization", "SQL"],
+  },
+];
+
+function TimelineItem({ logo, alt, period, title, subtitle, bullets = [], tags = [] }) {
+  return (
+    <li className="py-4 first:pt-2 last:pb-0">
+      <div className="flex items-start gap-3.5">
+        <div
+          className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1"
+          style={{ borderColor: "var(--c-border)" }}
+        >
+          <img
+            src={logo}
+            alt={alt}
+            width="32"
+            height="32"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
+          />
+        </div>
+
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 className="text-[15px] font-medium" style={{ color: "var(--c-heading)" }}>
+              {title}
+            </h3>
+            <span
+              className="shrink-0 font-mono text-xs tabular-nums"
+              style={{ color: "var(--c-muted)" }}
+            >
+              {period}
+            </span>
+          </div>
+          <p className="text-sm" style={{ color: "var(--c-muted)" }}>
+            {subtitle}
+          </p>
+
+          {bullets.length > 0 && (
+            <ul
+              className="list-disc space-y-1 pl-4 pt-1 text-sm leading-relaxed"
+              style={{ color: "var(--c-text)" }}
+            >
+              {bullets.map((bullet, idx) => (
+                <li key={idx}>{bullet}</li>
+              ))}
+            </ul>
+          )}
+
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1.5">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md px-2 py-0.5 text-xs"
+                  style={{
+                    backgroundColor: "var(--c-chip)",
+                    color: "var(--c-muted)",
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export default function Experience() {
   const { lang } = useLang();
   const t = translations[lang].experience;
+  const [showAllCerts, setShowAllCerts] = useState(false);
 
-  const tabs = [
-    {
-      name: "Work Experience",
-      label: t.tabWorkExperience,
-      icon: <Briefcase size={20} />,
-      tabId: "experience-work-tab",
-      panelId: "experience-work-panel",
-    },
-    {
-      name: "Education",
-      label: t.tabEducation,
-      icon: <GraduationCap size={20} />,
-      tabId: "experience-education-tab",
-      panelId: "experience-education-panel",
-    },
-    {
-      name: "Organizations",
-      label: t.tabOrganizations,
-      icon: <Users size={20} />,
-      tabId: "experience-organizations-tab",
-      panelId: "experience-organizations-panel",
-    },
-    {
-      name: "Awards",
-      label: t.tabAwards,
-      icon: <Award size={20} />,
-      tabId: "experience-awards-tab",
-      panelId: "experience-awards-panel",
-    },
-  ];
-
-  const [activeTab, setActiveTab] = useState("Work Experience");
-
-  const certifications = [
-    {
-      year: "May 2026",
-      logo: `${process.env.PUBLIC_URL}/idccamp.png`,
-      institution: "AI Multi-platform App Developer Expert",
-      subtitle: "IDCamp Indosat Ooredoo Hutchison",
-      skills: ["Flutter", "AI", "Multi-platform"],
-    },
-    {
-      year: "May 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Back-End Pemula dengan JavaScript",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Back-End Web Development"],
-    },
-    {
-      year: "Apr 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Fundamental Aplikasi Web dengan React",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Web Application Development", "React.js"],
-    },
-    {
-      year: "Apr 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Membuat Aplikasi Web dengan React",
-      subtitle: "Dicoding Indonesia",
-      skills: ["React.js"],
-    },
-    {
-      year: "Apr 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Membuat Front-End Web untuk Pemula",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Front-End Development"],
-    },
-    {
-      year: "Mar 2026",
-      logo: `${process.env.PUBLIC_URL}/idccamp.png`,
-      institution: "AI Multi-platform App Developer Intermediate",
-      subtitle: "IDCamp Indosat Ooredoo Hutchison",
-      skills: ["Flutter", "AI", "Multi-platform"],
-    },
-    {
-      year: "Mar 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Dasar Pemrograman JavaScript",
-      subtitle: "Dicoding Indonesia",
-      skills: ["JavaScript"],
-    },
-    {
-      year: "Feb 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Dasar Pemrograman Web",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Web Development"],
-    },
-    {
-      year: "Feb 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Dasar Cloud dan Gen AI di AWS",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Generative AI", "Cloud Computing"],
-    },
-    {
-      year: "Feb 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Pengenalan ke Logika Pemrograman (Programming Logic 101)",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Logic Programming"],
-    },
-    {
-      year: "Feb 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Memulai Dasar Pemrograman untuk Menjadi Pengembang Software",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Software Engineers"],
-    },
-    {
-      year: "Feb 2026",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Fundamental Aplikasi Flutter",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Flutter", "Mobile Application Development"],
-    },
-    {
-      year: "Oct 2025",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Membuat Aplikasi Flutter untuk Pemula",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Flutter", "Responsive"],
-    },
-    {
-      year: "Sep 2025",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Belajar Dasar AI",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Machine Learning", "Deep Learning"],
-    },
-    {
-      year: "Sep 2025",
-      logo: `${process.env.PUBLIC_URL}/dicoding.png`,
-      institution: "Memulai Pemrograman dengan Dart",
-      subtitle: "Dicoding Indonesia",
-      skills: ["Dart", "Object-Oriented Programming (OOP)"],
-    },
-    {
-      year: "Feb 2025",
-      logo: "https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png",
-      institution: "Fundamentals of Analytics on AWS",
-      subtitle: "Amazon Web Services (AWS)",
-      skills: ["Data Lakes", "Data Analytics", "AWS Services"],
-    },
-    {
-      year: "Jan 2025",
-      logo: `${process.env.PUBLIC_URL}/Udemy.png`,
-      institution: "The Complete 2024 Web Development Bootcamp",
-      subtitle: "Udemy",
-      skills: ["HTML", "CSS", "JavaScript", "Node.js", "React.js"],
-    },
-    {
-      year: "Jan 2025",
-      logo: `${process.env.PUBLIC_URL}/Udemy.png`,
-      institution: "Front-End Web Developer Bootcamp",
-      subtitle: "Udemy",
-      skills: ["Frontend Development", "Modern Tools", "Best Practices"],
-    },
-    {
-      year: "Dec 2024",
-      logo: `${process.env.PUBLIC_URL}/Udemy.png`,
-      institution: "Basics of Database Design & Development",
-      subtitle: "Udemy",
-      skills: ["Database", "ERD", "Normalization", "SQL"],
-    },
-  ];
+  const visibleCerts = showAllCerts ? CERTIFICATIONS : CERTIFICATIONS.slice(0, 6);
 
   return (
-    <div className="flex flex-col md:flex-row gap-8">
+    <div className="space-y-6">
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="work-exp-heading">
+        <h2
+          id="work-exp-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.sectionWorkExperience}
+        </h2>
+        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {t.work.map((item, idx) => (
+            <TimelineItem
+              key={idx}
+              logo={`${PUBLIC}/${item.logo}`}
+              alt={item.alt}
+              period={item.period}
+              title={item.title}
+              subtitle={item.company}
+              bullets={item.bullets}
+              tags={item.tags}
+            />
+          ))}
+        </ul>
+      </section>
 
-      <div className="flex md:flex-col gap-4 md:w-10" role="tablist" aria-label="Experience sections">
-        {tabs.map((tab) => (
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="edu-heading">
+        <h2
+          id="edu-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.sectionEducation}
+        </h2>
+        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {t.education.map((item, idx) => (
+            <TimelineItem
+              key={idx}
+              logo={`${PUBLIC}/${item.logo}`}
+              alt={item.alt}
+              period={item.period}
+              title={item.title}
+              subtitle={item.institution}
+              bullets={item.bullets}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="org-heading">
+        <h2
+          id="org-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.sectionOrganizations}
+        </h2>
+        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {t.organizations.map((item, idx) => (
+            <TimelineItem
+              key={idx}
+              logo={`${PUBLIC}/${item.logo}`}
+              alt={item.alt}
+              period={item.period}
+              title={item.title}
+              subtitle={item.institution}
+              bullets={item.bullets}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="cert-heading">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2
+            id="cert-heading"
+            className="text-base font-semibold tracking-tight"
+            style={{ color: "var(--c-heading)" }}
+          >
+            {t.sectionCertifications}
+          </h2>
+          <span className="font-mono text-xs tabular-nums" style={{ color: "var(--c-muted)" }}>
+            {CERTIFICATIONS.length}
+          </span>
+        </div>
+
+        <ul className="mt-3 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {visibleCerts.map((item, idx) => (
+            <TimelineItem
+              key={`${item.institution}-${idx}`}
+              logo={item.logo}
+              alt={item.subtitle}
+              period={item.year}
+              title={item.institution}
+              subtitle={item.subtitle}
+              tags={item.skills}
+            />
+          ))}
+        </ul>
+
+        <div className="mt-4 border-t pt-4" style={{ borderColor: "var(--c-border)" }}>
           <button
-            key={tab.name}
-            id={tab.tabId}
             type="button"
-            role="tab"
-            aria-selected={activeTab === tab.name}
-            aria-controls={tab.panelId}
-            aria-label={tab.label}
-            onClick={() => setActiveTab(tab.name)}
-            className={`flex items-center justify-center p-2 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-black ${activeTab === tab.name
-              ? "bg-white/10 dark:text-white text-black"
-              : "dark:text-gray-400 text-gray-700 hover:dark:text-white hover:text-black hover:bg-white/5"
-              }`}
-            title={tab.label}
+            onClick={() => setShowAllCerts((prev) => !prev)}
+            aria-expanded={showAllCerts}
+            className="editorial-link min-h-[44px] text-sm font-medium"
           >
-            {tab.icon}
+            {showAllCerts ? t.showFewerCerts : t.showAllCerts(CERTIFICATIONS.length)}
           </button>
-        ))}
-      </div>
-
-
-      <div className="flex-1 min-h-[200px]">
-
-        {/* ── WORK EXPERIENCE ── */}
-        {activeTab === "Work Experience" && (
-          <section
-            id="experience-work-panel"
-            role="tabpanel"
-            aria-labelledby="experience-work-tab"
-            className="space-y-8"
-          >
-            <Reveal>
-              <h2 className="text-sm font-bold dark:text-white text-black">{t.sectionWorkExperience}</h2>
-            </Reveal>
-            {t.work.map((item, i) => (
-              <Reveal key={i}>
-                <div className="flex gap-6 items-start">
-                  <div className="flex flex-col items-center w-28 text-center">
-                    <img
-                      src={`${process.env.PUBLIC_URL}/${item.logo}`}
-                      alt={item.alt}
-                      width="40"
-                      height="40"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-10 h-10 mb-2 object-contain rounded-full bg-white p-1"
-                    />
-                    <p className="text-xs dark:text-gray-400 text-gray-700 leading-relaxed mt-auto">
-                      {item.period}
-                    </p>
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold dark:text-white text-black">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs dark:text-gray-400 text-gray-700">
-                        {item.company}
-                      </p>
-                    </div>
-                    {item.bullets.length > 0 && (
-                      <ul className="list-disc list-outside text-sm dark:text-gray-400 text-gray-700 space-y-1 pl-4">
-                        {item.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                      </ul>
-                    )}
-                    {item.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 text-[10px] rounded-full dark:bg-white/10 bg-black/10 dark:text-gray-300 text-gray-700"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-        )}
-
-        {/* ── EDUCATION ── */}
-        {activeTab === "Education" && (
-          <section
-            id="experience-education-panel"
-            role="tabpanel"
-            aria-labelledby="experience-education-tab"
-            className="space-y-8"
-          >
-            <Reveal>
-              <h2 className="text-sm font-bold dark:text-white text-black">{t.sectionEducation}</h2>
-            </Reveal>
-            {t.education.map((item, i) => (
-              <Reveal key={i}>
-                <div className="flex gap-6 items-start">
-                  <div className="flex flex-col items-center w-28 text-center">
-                    <img
-                      src={`${process.env.PUBLIC_URL}/${item.logo}`}
-                      alt={item.alt}
-                      width="40"
-                      height="40"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-10 h-10 mb-2 object-contain rounded-full bg-white p-1"
-                    />
-                    <p className="text-xs dark:text-gray-400 text-gray-700 leading-relaxed mt-auto">
-                      {item.period}
-                    </p>
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold dark:text-white text-black">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs dark:text-gray-400 text-gray-700">
-                        {item.institution}
-                      </p>
-                    </div>
-                    {item.bullets.length > 0 && (
-                      <ul className="list-disc list-outside text-sm dark:text-gray-400 text-gray-700 space-y-1 pl-4">
-                        {item.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                      </ul>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-        )}
-
-        {/* ── ORGANIZATIONS ── */}
-        {activeTab === "Organizations" && (
-          <section
-            id="experience-organizations-panel"
-            role="tabpanel"
-            aria-labelledby="experience-organizations-tab"
-            className="space-y-8"
-          >
-            <Reveal>
-              <h2 className="text-sm font-bold dark:text-white text-black">{t.sectionOrganizations}</h2>
-            </Reveal>
-            {t.organizations.map((item, i) => (
-              <Reveal key={i}>
-                <div className="flex gap-6 items-start">
-                  <div className="flex flex-col items-center w-28 text-center">
-                    <img
-                      src={`${process.env.PUBLIC_URL}/${item.logo}`}
-                      alt={item.alt}
-                      width="48"
-                      height="48"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-12 h-12 mb-2 object-contain rounded-full"
-                    />
-                    <p className="text-xs dark:text-gray-400 text-gray-700 leading-relaxed mt-auto">
-                      {item.period}
-                    </p>
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold dark:text-white text-black">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs dark:text-gray-400 text-gray-700">
-                        {item.institution}
-                      </p>
-                    </div>
-                    {item.bullets.length > 0 && (
-                      <ul className="list-disc list-outside text-sm dark:text-gray-400 text-gray-700 space-y-1 pl-4">
-                        {item.bullets.map((b, j) => <li key={j}>{b}</li>)}
-                      </ul>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-        )}
-
-        {/* ── AWARDS / CERTIFICATIONS ── */}
-        {activeTab === "Awards" && (
-          <section
-            id="experience-awards-panel"
-            role="tabpanel"
-            aria-labelledby="experience-awards-tab"
-            className="space-y-8"
-          >
-            <Reveal>
-              <h2 className="text-sm font-bold dark:text-white text-black">{t.sectionCertifications}</h2>
-            </Reveal>
-            {certifications.map((item, i) => (
-              <Reveal delay={i * 0.1} key={i}>
-                <div className="flex gap-6 items-start">
-                  <div className="flex flex-col items-center w-28 text-center">
-                    <img
-                      src={item.logo}
-                      alt={item.institution}
-                      width="40"
-                      height="40"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-10 h-10 mb-2 object-contain rounded-full bg-white p-1"
-                    />
-                    <p className="text-xs dark:text-gray-400 text-gray-700 leading-relaxed mt-auto">
-                      {item.year}
-                    </p>
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold dark:text-white text-black">
-                        {item.institution}
-                      </h3>
-                      <p className="text-xs dark:text-gray-400 text-gray-700">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="px-2 py-0.5 text-[10px] rounded-full dark:bg-white/10 bg-black/10 dark:text-gray-300 text-gray-700"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </section>
-        )}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,55 +1,88 @@
-import Reveal from "./Reveal";
-import LogoLoop from "./LogoLoop";
 import { useLang } from "../context/LanguageContext";
 import translations from "../context/translations";
 
-
-const skillLogos = [
-
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML", title: "HTML", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS", title: "CSS", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", alt: "JavaScript", title: "JavaScript", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", alt: "PHP", title: "PHP", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg", alt: "Dart", title: "Dart", width: 128, height: 128 },
-
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", alt: "React", title: "React", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", alt: "Node.js", title: "Node.js", width: 128, height: 128 },
-  { src: "https://upload.wikimedia.org/wikipedia/commons/6/64/Expressjs.png", alt: "Express", title: "Express" },
-  { src: "https://cdn.simpleicons.org/laravel/FF2D20", alt: "Laravel", title: "Laravel", width: 24, height: 24 },
-  { src: "https://cdn.simpleicons.org/tailwindcss/38BDF8", alt: "Tailwind", title: "Tailwind CSS", width: 24, height: 24 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg", alt: "Flutter", title: "Flutter", width: 128, height: 128 },
-
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", alt: "MySQL", title: "MySQL", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", alt: "MongoDB", title: "MongoDB", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", alt: "Git", title: "Git", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", alt: "GitHub", title: "GitHub", width: 128, height: 128 },
-  { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", alt: "Figma", title: "Figma", width: 128, height: 128 },
-];
+const PUBLIC = process.env.PUBLIC_URL || "";
 
 export default function Skills() {
   const { lang } = useLang();
   const t = translations[lang].skills;
 
   return (
-    <section className="space-y-6">
-      <Reveal>
-        <h2 className="text-sm font-bold text-gray-900 dark:text-white">{t.title}</h2>
-      </Reveal>
+    <div className="space-y-6">
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="about-heading">
+        <h2
+          id="about-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.aboutHeading}
+        </h2>
 
-      <Reveal>
-        <LogoLoop
-          logos={skillLogos}
-          speed={60}
-          direction="left"
-          logoHeight={30}
-          gap={40}
-          hoverSpeed={0}
-          fadeOut
-          scaleOnHover
-          className="py-4 sm:py-5"
-          ariaLabel="Technical skills"
-        />
-      </Reveal>
-    </section>
+        <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div
+            className="w-32 shrink-0 overflow-hidden rounded-xl border sm:w-36"
+            style={{
+              borderColor: "var(--c-border)",
+              backgroundColor: "var(--c-chip)",
+            }}
+          >
+            <img
+              src={`${PUBLIC}/faizpp.jpg`}
+              alt="Muhammad Faiz Bintang Pratama portrait"
+              width="144"
+              height="180"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+
+          <div className="space-y-2.5 text-sm leading-relaxed">
+            <p className="font-medium" style={{ color: "var(--c-heading)" }}>
+              {t.aboutCaption}
+            </p>
+            <p style={{ color: "var(--c-text)" }}>{t.aboutNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="stack-heading">
+        <h2
+          id="stack-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.stackHeading}
+        </h2>
+
+        <dl className="mt-4 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {t.groups.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-2.5 py-3.5 sm:grid-cols-[150px_1fr] sm:items-center sm:gap-4"
+              style={{ borderColor: "var(--c-border)" }}
+            >
+              <dt className="text-sm font-medium" style={{ color: "var(--c-heading)" }}>
+                {group.label}
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md px-2.5 py-1 text-xs font-medium"
+                    style={{
+                      backgroundColor: "var(--c-chip)",
+                      color: "var(--c-text)",
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }

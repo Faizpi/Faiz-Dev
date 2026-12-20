@@ -2,12 +2,35 @@
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/Faiz.png" />
+    <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon-avatar.png" />
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#111111" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://faizpratama.me/" />
+    <link rel="canonical" href="https://faizpratama.my.id/" />
     <link rel="alternate" href="https://faizpi.vercel.app/" />
 
     <!-- Meta SEO -->
@@ -26,7 +49,7 @@
     />
     <meta
       name="keywords"
-      content="Muhammad Faiz Bintang Pratama, Muhammad Faiz, Faiz Bintang, Portfolio Faiz, Portofolio Muhammad Faiz Bintang Pratama, FaizPratama, faiz-dev, faizpi, faizpratama.me, web developer indonesia, mobile developer, ui designer, ux designer, portfolio developer, react developer, flutter developer, front-end developer, full-stack developer"
+      content="Muhammad Faiz Bintang Pratama, Muhammad Faiz, Faiz Bintang, Portfolio Faiz, Portofolio Muhammad Faiz Bintang Pratama, FaizPratama, faiz-dev, faizpi, faizpratama.my.id, web developer indonesia, mobile developer, ui designer, ux designer, portfolio developer, react developer, flutter developer, front-end developer, full-stack developer"
     />
     <meta name="google-site-verification" content="googlee4ecf26526f04cf6" />
 
@@ -40,8 +63,8 @@
       content="Portfolio Muhammad Faiz Bintang Pratama - Profesional Web Developer, Mobile Developer & UI/UX Designer. Temukan proyek kreatif Faiz Bintang di sini."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://faizpratama.me/" />
-    <meta property="og:image" content="https://faizpratama.me/Faiz.png" />
+    <meta property="og:url" content="https://faizpratama.my.id/" />
+    <meta property="og:image" content="https://faizpratama.my.id/Faiz.png" />
     <meta
       property="og:image:alt"
       content="Muhammad Faiz Bintang Pratama - Portfolio"
@@ -64,7 +87,7 @@
       name="twitter:description"
       content="Portfolio Muhammad Faiz Bintang Pratama - Web Developer, Mobile Developer & UI/UX Designer. Lihat karya Faiz Bintang."
     />
-    <meta name="twitter:image" content="https://faizpratama.me/Faiz.png" />
+    <meta name="twitter:image" content="https://faizpratama.my.id/Faiz.png" />
     <meta
       name="twitter:image:alt"
       content="Muhammad Faiz Bintang Pratama Portfolio"
@@ -84,8 +107,8 @@
           "Faiz Pratama",
           "FaizPi"
         ],
-        "url": "https://faizpratama.me/",
-        "image": "https://faizpratama.me/Faiz.png",
+        "url": "https://faizpratama.my.id/",
+        "image": "https://faizpratama.my.id/Faiz.png",
         "sameAs": [
           "https://github.com/faizpi",
           "https://www.linkedin.com/in/faiz-pratama/",
@@ -124,7 +147,7 @@
           "Portofolio Muhammad Faiz",
           "Faiz Bintang Portfolio"
         ],
-        "url": "https://faizpratama.me/",
+        "url": "https://faizpratama.my.id/",
         "description": "Portfolio resmi Muhammad Faiz Bintang Pratama - Web Developer, Mobile Developer & UI/UX Designer",
         "inLanguage": "id-ID",
         "author": {

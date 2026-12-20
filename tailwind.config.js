@@ -1,26 +1,13 @@
-// tailwind.config.js
 module.exports = {
   darkMode: "class",
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-      keyframes: {
-        // Animasi untuk baris pertama (kiri ke kanan)
-        "scroll-left": {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        // Animasi untuk baris kedua (kanan ke kiri)
-        "scroll-right": {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
-        },
-      },
-      animation: {
-        "scroll-left": "scroll-left 40s linear infinite",
-        "scroll-right": "scroll-right 40s linear infinite",
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },
-  plugins: [], // Plugin `paused` tidak kita perlukan lagi, kita akan pakai class dari Tailwind
+  plugins: [],
 };

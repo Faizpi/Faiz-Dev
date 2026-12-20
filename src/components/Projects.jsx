@@ -1,213 +1,264 @@
-import Reveal from "./Reveal";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useLang } from "../context/LanguageContext";
+import translations from "../context/translations";
+import PROJECTS from "../data/projects";
 
-export const PROJECTS = [
-  {
-    id: 7,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/thumbnail.png`,
-    gallery: [
-      `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/detail-project/1.png`,
-      `${process.env.PUBLIC_URL}/Bank Sampah Desa Sindangheula/detail-project/2.png`,
-    ],
-    title: "Bank Sampah Desa Sindangheula",
-    subtitle: "Digital Waste Bank Management Platform",
-    desc: "Platform bank sampah digital untuk mencatat setoran dan saldo warga, mengelola penjemputan terjadwal, harga sampah, riwayat transaksi, serta bukti digital terverifikasi dalam satu layanan desa yang transparan.",
-    tags: ["Livewire", "Filament", "Laravel", "MySQL"],
-    link: "https://github.com/Faizpi/banksampahsindangheula",
-  },
-  {
-    id: 6,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/Yulia APP/thumbnail.png`,
-    gallery: [
-      `${process.env.PUBLIC_URL}/Yulia APP/detail-project/1.png`,
-      `${process.env.PUBLIC_URL}/Yulia APP/detail-project/2.png`,
-    ],
-    title: "Yulia APP",
-    subtitle: "Aplikasi Manajemen Tenaga Alih Daya PLN",
-    desc: "Aplikasi Flutter dan Laravel untuk mendukung operasional tenaga alih daya PLN, mulai dari absensi harian, input kegiatan, pengajuan lembur, SPPD atau perjalanan dinas, histori aktivitas, hingga rekap data operasional.",
-    tags: ["Flutter", "Laravel", "Rest API"],
-  },
-  {
-    id: 1,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/thumbnail.png`,
-    gallery: [
-      `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/detail-project/hibiscusefsya1.png`,
-      `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/detail-project/2.png`,
-      `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/detail-project/3.png`,
-      `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/detail-project/4.png`,
-      `${process.env.PUBLIC_URL}/Hibiscus Efsya POS/detail-project/5.png`,
-    ],
-    title: "Hibiscus Efsya Accounting, POS & Inventory App",
-    subtitle: "Web & Mobile Accounting, POS, and Inventory Management System",
-    desc: "Aplikasi web dan mobile untuk mengelola akuntansi dan operasional bisnis, meliputi penjualan, invoice, piutang, pembelian, hutang, biaya, kas dan bank, stok multi-gudang, stock opname, serta produk dengan batch dan tanggal kedaluwarsa. Sistem ini menyediakan laporan neraca, laba rugi, arus kas, buku besar, jurnal, dan neraca saldo, lengkap dengan approval multi-role, kunjungan sales, export laporan, dan dokumen siap cetak atau thermal-ready.",
-    tags: ["Laravel", "MySQL", "Flutter", "Rest API"],
-    link: "https://github.com/Faizpi/",
-  },
-  {
-    id: 2,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/Hibiscusefsya Landingpage/thumbnail.png`,
-    gallery: [`${process.env.PUBLIC_URL}/Hibiscusefsya Landingpage/detail-project/1.png`],
-    title: "Hibiscusefsya Landingpage",
-    subtitle: "Company Profile Landing Page",
-    desc: "Landing page resmi Hibiscusefsya yang terintegrasi dengan admin panel CMS untuk mengelola konten website, profil brand, produk unggulan, dan informasi bisnis.",
-    tags: ["React", "Tailwind CSS", "Responsive Design"],
-    link: "https://hibiscusefsya.com/",
-  },
-  {
-    id: 3,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/MBK Hibiscusefsya Katalog/thumbnail.png`,
-    gallery: [
-      `${process.env.PUBLIC_URL}/MBK Hibiscusefsya Katalog/detail-project/1.png`,
-      `${process.env.PUBLIC_URL}/MBK Hibiscusefsya Katalog/detail-project/2.png`,
-    ],
-    title: "MBK Hibiscusefsya Katalog",
-    subtitle: "Online Product Catalog",
-    desc: "Katalog online produk bodycare Hibiscusefsya yang terhubung dengan admin panel CMS untuk mengelola produk, kategori, dan informasi katalog secara dinamis.",
-    tags: ["React", "Tailwind CSS", "Catalog"],
-    link: "https://bodycare.hibiscusefsya.com/",
-  },
-  {
-    id: 4,
-    year: "2026",
-    image: `${process.env.PUBLIC_URL}/Amara Baby Shop/thumbnail.png`,
-    title: "Amara Baby Shop",
-    subtitle: "Manajemen Inventaris & POS Toko Perlengkapan Bayi",
-    desc: "Aplikasi mobile untuk membantu toko perlengkapan bayi mengelola stok, penjualan, dan operasional toko dengan lebih praktis.",
-    tags: ["Flutter", "Firebase"],
-    link: "https://github.com/Faizpi/babyshop",
-  },
-  {
-    id: 5,
-    year: "2025",
-    image: `${process.env.PUBLIC_URL}/STB Label Cable Plant 1/thumbnail.png`,
-    title: "STB Label Cable Plant 1",
-    subtitle: "Industrial Web Application",
-    desc: "Aplikasi Web Based untuk memberi label pada kabel automobile dengan fitur barcode scanning dan export data.",
-    tags: ["Laravel", "Bootstrap", "MySQL"],
-    link: "https://github.com/Faizpi/bunching-label-tugas-akhir",
-  },
-];
+export { PROJECTS };
 
+const CATEGORIES = ["all", "mobile", "web", "gis"];
 
-function Projects() {
+export default function Projects() {
+  const { lang } = useLang();
+  const t = translations[lang].work;
+  const [category, setCategory] = useState("all");
+  const [preview, setPreview] = useState({ src: null, alt: "", x: 0, y: 0 });
+
+  const filteredProjects =
+    category === "all"
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === category);
+
+  const countByCategory = (key) =>
+    key === "all"
+      ? PROJECTS.length
+      : PROJECTS.filter((project) => project.category === key).length;
+
+  const handleRowEnter = (project, event) => {
+    if (!project.image) {
+      setPreview({ src: null, alt: "", x: 0, y: 0 });
+      return;
+    }
+    setPreview({
+      src: project.image,
+      alt: project.title,
+      x: event.clientX,
+      y: event.clientY,
+    });
+  };
+
+  const handleRowMove = (event) => {
+    if (!preview.src) return;
+    setPreview((prev) => ({ ...prev, x: event.clientX, y: event.clientY }));
+  };
+
+  const handleRowLeave = () => {
+    setPreview({ src: null, alt: "", x: 0, y: 0 });
+  };
+
   return (
-    <section className="space-y-8">
-      <Reveal>
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold dark:text-white text-black">Projects</h2>
-          <span className="text-xs dark:text-gray-500 text-gray-400">
-            {PROJECTS.length} projects
+    <div className="space-y-6">
+      <section
+        className="editorial-surface rounded-2xl p-5 sm:p-6"
+        aria-labelledby="projects-heading"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2
+            id="projects-heading"
+            className="text-base font-semibold tracking-tight"
+            style={{ color: "var(--c-heading)" }}
+          >
+            {t.projectsHeading}
+          </h2>
+          <span className="font-mono text-xs tabular-nums" style={{ color: "var(--c-muted)" }}>
+            {t.countLabel(filteredProjects.length)}
           </span>
         </div>
-      </Reveal>
 
-      <ul className="space-y-8">
-        {PROJECTS.map((project, index) => (
-          <li key={project.id}>
-            <Reveal delay={index * 0.08}>
-              <article className="flex gap-4 items-start">
-                <a
-                  href={`#project-${project.id}`}
-                  aria-label={`View details for ${project.title}`}
-                  className="w-36 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black"
+        <div
+          className="mt-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label={t.filterLabel}
+        >
+          {CATEGORIES.map((key) => {
+            const active = category === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setCategory(key)}
+                aria-pressed={active}
+                className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors"
+                style={{
+                  backgroundColor: active ? "var(--c-pill-bg)" : "var(--c-chip)",
+                  color: active ? "var(--c-pill-text)" : "var(--c-text)",
+                }}
+              >
+                {t.filters[key]}{" "}
+                <span className="font-mono opacity-75">({countByCategory(key)})</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredProjects.length === 0 ? (
+          <div className="mt-6 py-8 text-center">
+            <p className="text-sm" style={{ color: "var(--c-muted)" }}>
+              {t.emptyFilter}
+            </p>
+            <button
+              type="button"
+              onClick={() => setCategory("all")}
+              className="editorial-link mt-3 min-h-[44px] px-3 text-sm font-medium"
+            >
+              {t.resetFilter}
+            </button>
+          </div>
+        ) : (
+          <ul className="row-list mt-4" onMouseLeave={handleRowLeave}>
+            {filteredProjects.map((project) => {
+              const subtitle =
+                typeof project.subtitle === "string"
+                  ? project.subtitle
+                  : project.subtitle[lang];
+
+              return (
+                <li
+                  key={project.id}
+                  className="row-item"
+                  onMouseEnter={(e) => handleRowEnter(project, e)}
+                  onMouseMove={handleRowMove}
                 >
-                  <div className="aspect-video rounded-lg overflow-hidden bg-white/5">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      width="320"
-                      height="180"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
-                    />
-                  </div>
-                  <p className="text-[10px] dark:text-gray-500 text-gray-400 text-center mt-1.5">
-                    {project.year}
-                  </p>
-                </a>
-                <div className="space-y-2 flex-1 min-w-0">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold dark:text-white text-black truncate">
-                        <a
-                          href={`#project-${project.id}`}
-                          className="rounded-sm hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  <div className="flex items-start justify-between gap-3 py-4">
+                    <a
+                      href={`#project-${project.id}`}
+                      className="group flex min-w-0 flex-1 items-start gap-3.5 rounded-lg py-0.5 text-left"
+                    >
+                      {project.image && (
+                        <div
+                          className="mt-0.5 h-12 w-20 shrink-0 overflow-hidden rounded-lg border sm:h-14 sm:w-24"
+                          style={{
+                            borderColor: "var(--c-border)",
+                            backgroundColor: "var(--c-chip)",
+                          }}
                         >
-                          {project.title}
-                        </a>
-                      </h3>
+                          <img
+                            src={project.image}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <h3
+                            className="text-[15px] font-medium transition-colors group-hover:underline"
+                            style={{ color: "var(--c-heading)" }}
+                          >
+                            {project.title}
+                          </h3>
+                          <span className="text-sm" style={{ color: "var(--c-muted)" }}>
+                            {subtitle}
+                          </span>
+                        </div>
+                        <p
+                          className="mt-1.5 font-mono text-xs tabular-nums"
+                          style={{ color: "var(--c-muted)" }}
+                        >
+                          {project.org} · {project.year} · {project.tags.slice(0, 3).join(", ")}
+                        </p>
+                      </div>
+                    </a>
+
+                    <div className="flex shrink-0 items-center gap-1 pt-0.5">
                       {project.link && (
                         <a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Open ${project.title} repository`}
-                          className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black"
+                          aria-label={`Open ${project.title} external link`}
+                          className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors"
+                          style={{ color: "var(--c-muted)" }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.backgroundColor = "var(--c-hover)";
+                            e.currentTarget.style.color = "var(--c-heading)";
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.backgroundColor = "transparent";
+                            e.currentTarget.style.color = "var(--c-muted)";
+                          }}
                         >
-                          <ArrowUpRight
-                            size={14}
-                            aria-hidden="true"
-                            className="dark:text-gray-400 text-gray-600 shrink-0"
-                          />
+                          <ArrowUpRight size={17} aria-hidden="true" />
                         </a>
                       )}
                     </div>
-                    <p className="text-xs dark:text-gray-400 text-gray-700">
-                      {project.subtitle}
-                    </p>
                   </div>
-                  <p className="text-xs dark:text-gray-400 text-gray-700 text-justify leading-relaxed">
-                    {project.desc}
-                  </p>
-                  <a
-                    href={`#project-${project.id}`}
-                    className="inline-flex rounded-sm text-xs font-medium text-blue-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                  >
-                    View project details
-                  </a>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 text-[10px] rounded-full 
-                          dark:bg-white/10 bg-black/10 dark:text-gray-300 text-gray-700"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
-
-      <Reveal delay={PROJECTS.length * 0.08 + 0.1}>
-        <div className="pt-6">
-          <p className="text-xs dark:text-gray-500 text-gray-600">
-            Ingin melihat lebih banyak project saya? Silakan akses portofolio
-            lengkap di sini:{" "}
-              <a
-                href="https://github.com/Faizpi/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-sm text-blue-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black"
-              >
-                Github ↗
-              </a>
-          </p>
+        <div
+          className="mt-2 border-t pt-4 text-sm"
+          style={{ borderColor: "var(--c-border)", color: "var(--c-muted)" }}
+        >
+          {t.morePrompt}{" "}
+          <a
+            href="https://github.com/Faizpi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-link font-medium"
+          >
+            GitHub
+          </a>
+          .
         </div>
-      </Reveal>
-    </section>
+      </section>
+
+      <section
+        className="editorial-surface rounded-2xl p-5 sm:p-6"
+        aria-labelledby="capabilities-heading"
+      >
+        <h2
+          id="capabilities-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.whatIBuildHeading}
+        </h2>
+        <dl className="mt-4 divide-y" style={{ borderColor: "var(--c-border)" }}>
+          {t.capabilities.map((item) => (
+            <div
+              key={item.title}
+              className="grid gap-1 py-3.5 sm:grid-cols-[190px_1fr] sm:gap-4"
+              style={{ borderColor: "var(--c-border)" }}
+            >
+              <dt className="text-sm font-medium" style={{ color: "var(--c-heading)" }}>
+                {item.title}
+              </dt>
+              <dd className="text-sm leading-relaxed" style={{ color: "var(--c-muted)" }}>
+                {item.desc}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {preview.src && (
+        <div
+          className="pointer-events-none fixed left-0 top-0 z-40 hidden md:block"
+          style={{
+            transform: `translate3d(${Math.min(preview.x + 22, window.innerWidth - 296)}px, ${Math.max(
+              16,
+              Math.min(preview.y - 72, window.innerHeight - 190)
+            )}px, 0)`,
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src={preview.src}
+            alt={preview.alt}
+            className="h-40 w-64 rounded-xl object-cover"
+            style={{
+              boxShadow: "var(--sh-preview)",
+              backgroundColor: "var(--c-surface)",
+            }}
+          />
+        </div>
+      )}
+    </div>
   );
 }
-
-export default Projects;

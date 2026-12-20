@@ -1,76 +1,39 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
-import Reveal from "./components/Reveal";
 
-jest.mock("framer-motion", () => {
-  const React = require("react");
-
-  return {
-    motion: new Proxy(
-      {},
-      {
-        get: (_target, element) => {
-          const MotionComponent = ({
-            children,
-            viewport,
-            initial,
-            whileInView,
-            whileHover,
-            transition,
-            animate,
-            ...props
-          }) =>
-            React.createElement(
-              element,
-              {
-                ...props,
-                "data-viewport-once":
-                  viewport?.once === undefined ? undefined : String(viewport.once),
-                "data-viewport-amount":
-                  viewport?.amount === undefined ? undefined : String(viewport.amount),
-              },
-              children
-            );
-
-          return MotionComponent;
-        },
-      }
-    ),
-  };
-});
-
-test("renders portfolio owner name", () => {
-  render(<App />);
-  expect(
-    screen.getByRole("heading", {
-      name: /muhammad faiz bintang pratama/i,
-    })
-  ).toBeInTheDocument();
-});
-
-test("runs reveal animation only once when content enters the viewport", () => {
-  render(
-    <Reveal>
-      <span>Reveal content</span>
-    </Reveal>
-  );
-
-  expect(screen.getByText("Reveal content").parentElement).toHaveAttribute(
-    "data-viewport-once",
-    "true"
-  );
+beforeEach(() => {
+  localStorage.clear();
+  window.location.hash = "";
+  window.scrollTo = jest.fn();
 });
 
 afterEach(() => {
   window.location.hash = "";
 });
 
-test("renders updated projects in the requested order", () => {
+test("renders portfolio owner name and CV link without Oxford label", () => {
+  render(<App />);
+  expect(
+    screen.getByRole("heading", {
+      name: /muhammad faiz bintang pratama/i,
+    })
+  ).toBeInTheDocument();
+
+  expect(screen.getByRole("link", { name: /^cv$/i })).toHaveAttribute(
+    "href",
+    "/Muhammad Faiz Bintang Pratama - CV.pdf"
+  );
+  expect(screen.queryByText(/oxford/i)).not.toBeInTheDocument();
+});
+
+test("renders all 11 projects in chronological order on the Work tab", () => {
   render(<App />);
 
-  expect(screen.getByText("7 projects")).toBeInTheDocument();
+  expect(screen.getByText("11 projects")).toBeInTheDocument();
 
-  const projectsSection = screen.getByRole("heading", { name: "Projects" }).closest("section");
+  const projectsSection = screen
+    .getByRole("heading", { name: /selected projects/i })
+    .closest("section");
   expect(projectsSection).not.toBeNull();
 
   const projectTitles = within(projectsSection)
@@ -78,6 +41,10 @@ test("renders updated projects in the requested order", () => {
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
+    "OneWallet",
+    "Kalender Haid (Pi-Cycle)",
+    "GIS Limbah Jakarta 2023-2025",
+    "Finary",
     "Bank Sampah Desa Sindangheula",
     "Yulia APP",
     "Hibiscus Efsya Accounting, POS & Inventory App",
@@ -86,67 +53,65 @@ test("renders updated projects in the requested order", () => {
     "Amara Baby Shop",
     "STB Label Cable Plant 1",
   ]);
-
-  expect(
-    screen.getByRole("link", { name: /open hibiscusefsya landingpage/i })
-  ).toHaveAttribute("href", "https://hibiscusefsya.com/");
-  expect(
-    screen.getByRole("link", { name: /open mbk hibiscusefsya katalog/i })
-  ).toHaveAttribute("href", "https://bodycare.hibiscusefsya.com/");
-  expect(screen.queryByText("Bunching Label Plant 1")).not.toBeInTheDocument();
 });
 
-test("renders a project detail page from a project hash", () => {
-  window.location.hash = "#project-2";
+test("filters projects by category", () => {
   render(<App />);
 
-  expect(screen.getByRole("heading", { name: "Hibiscusefsya Landingpage" })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Project images" })).toBeInTheDocument();
-  expect(screen.getByText("Company Profile Landing Page")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /back to projects/i })).toHaveAttribute("href", "#Projects");
-  expect(screen.getAllByRole("img")).toHaveLength(1);
-  expect(screen.getByRole("img")).toHaveAttribute(
-    "src",
-    "/Hibiscusefsya Landingpage/detail-project/1.png"
-  );
+  fireEvent.click(screen.getByRole("button", { name: /gis & data/i }));
+  expect(screen.getByText("1 project")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "GIS Limbah Jakarta 2023-2025" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "OneWallet" })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: /all/i }));
+  expect(screen.getByText("11 projects")).toBeInTheDocument();
 });
 
-test("renders Bank Sampah Desa Sindangheula details from its project hash", () => {
-  window.location.hash = "#project-7";
+test("switches between Work, Experience, Skills & Activity, and Contact tabs", () => {
   render(<App />);
 
-  expect(
-    screen.getByRole("heading", { name: "Bank Sampah Desa Sindangheula" })
-  ).toBeInTheDocument();
-  expect(screen.getByText("Digital Waste Bank Management Platform")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /visit project/i })).toHaveAttribute(
+  fireEvent.click(screen.getByRole("tab", { name: "Experience" }));
+  const expPanel = screen.getByRole("tabpanel");
+  expect(within(expPanel).getByRole("heading", { name: /work experience/i })).toBeInTheDocument();
+  expect(within(expPanel).getByText(/PT Krakatau Information Technology/i)).toBeInTheDocument();
+  expect(within(expPanel).getByRole("button", { name: /show all 19 certifications/i })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("tab", { name: "Skills" }));
+  expect(screen.getByRole("heading", { name: /technical stack/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /github contributions/i })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("tab", { name: "Contact" }));
+  expect(screen.getByRole("heading", { name: /let's connect/i })).toBeInTheDocument();
+});
+
+test("renders OneWallet detail page from its project hash", () => {
+  window.location.hash = "#project-11";
+  render(<App />);
+
+  expect(screen.getByRole("heading", { name: "OneWallet" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /back to projects/i })).toHaveAttribute("href", "#work");
+  expect(screen.getByRole("link", { name: /open repository or live site/i })).toHaveAttribute(
     "href",
-    "https://github.com/Faizpi/banksampahsindangheula"
+    "https://github.com/Faizpi/OneWallet"
   );
-  expect(screen.getAllByRole("img")).toHaveLength(2);
-  expect(screen.getAllByRole("img")[0]).toHaveAttribute(
-    "src",
-    "/Bank Sampah Desa Sindangheula/detail-project/1.png"
-  );
+  expect(screen.getAllByRole("img")).toHaveLength(6);
 });
 
-test("renders Yulia APP details from its project hash", () => {
-  window.location.hash = "#project-6";
+test("renders Finary detail page with all 4 screenshots", () => {
+  window.location.hash = "#project-8";
   render(<App />);
 
-  expect(screen.getByRole("heading", { name: "Yulia APP" })).toBeInTheDocument();
-  expect(screen.getByText("Aplikasi Manajemen Tenaga Alih Daya PLN")).toBeInTheDocument();
-  expect(screen.getAllByRole("img")).toHaveLength(2);
-  expect(screen.getAllByRole("img")[0]).toHaveAttribute(
-    "src",
-    "/Yulia APP/detail-project/1.png"
-  );
+  expect(screen.getByRole("heading", { name: "Finary" })).toBeInTheDocument();
+  expect(screen.getAllByRole("img")).toHaveLength(4);
 });
 
-test("shows an empty image state when a project has no configured gallery", () => {
-  window.location.hash = "#project-4";
+test("defaults to dark theme and toggles cleanly to light theme and Bahasa Indonesia", () => {
   render(<App />);
 
-  expect(screen.getByText("Project images belum tersedia.")).toBeInTheDocument();
-  expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  fireEvent.click(screen.getByRole("button", { name: /switch to light mode/i }));
+  expect(document.documentElement.dataset.theme).toBe("light");
+
+  fireEvent.click(screen.getByRole("button", { name: /switch to bahasa indonesia/i }));
+  expect(screen.getByRole("tab", { name: "Karya" })).toBeInTheDocument();
 });

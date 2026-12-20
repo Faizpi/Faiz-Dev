@@ -1,61 +1,90 @@
-import { motion } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
-import { FaMapMarkerAlt } from "react-icons/fa";
-import Clock from "./Clock";
 import { useLang } from "../../context/LanguageContext";
 import translations from "../../context/translations";
+
+const PUBLIC = process.env.PUBLIC_URL || "";
 
 export default function Intro() {
   const { lang } = useLang();
   const t = translations[lang].intro;
 
   return (
-    <div className="flex items-start gap-4">
-      <div className="relative w-24 h-24 rounded-full overflow-hidden flex-shrink-0 
-                    border border-neutral-500/40 shadow-md bg-neutral-200/10">
-        <motion.img
-          src={`${process.env.PUBLIC_URL}/Faiz.png`}
-          alt="Faiz"
-          width="96"
-          height="96"
-          decoding="async"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover"
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.3 }}
-        />
-      </div>
-
-
-      <div className="pt-[2px]">
-
-        <h1 className="text-lg font-semibold leading-tight text-black dark:text-white">
-          Muhammad Faiz Bintang Pratama
-        </h1>
-
-
-        <p className="text-sm mt-1 leading-tight text-gray-700 dark:text-gray-400">
-          <Typewriter
-            key={lang}
-            words={t.roles}
-            loop={0}
-            cursor
-            cursorStyle="_"
-            typeSpeed={70}
-            deleteSpeed={50}
-            delaySpeed={1500}
+    <header className="space-y-6">
+      <div className="flex items-center gap-4">
+        <div
+          className="h-14 w-14 shrink-0 overflow-hidden rounded-full border"
+          style={{
+            borderColor: "var(--c-border-strong)",
+            backgroundColor: "var(--c-chip)",
+          }}
+        >
+          <img
+            src={`${PUBLIC}/Faiz.png`}
+            alt="Muhammad Faiz Bintang Pratama"
+            width="56"
+            height="56"
+            decoding="async"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
           />
-        </p>
-
-
-        <div className="mt-1 text-xs text-gray-600 dark:text-gray-400 flex items-center gap-2">
-          <FaMapMarkerAlt size={14} />
-          <span>{t.location}</span>
         </div>
 
-
-        <Clock />
+        <div className="min-w-0">
+          <h1
+            className="font-semibold tracking-tight"
+            style={{
+              color: "var(--c-heading)",
+              fontSize: "clamp(1.125rem, 2.5vw, 1.375rem)",
+              lineHeight: 1.25,
+            }}
+          >
+            {t.greeting}
+          </h1>
+          <p className="mt-1 text-sm" style={{ color: "var(--c-muted)" }}>
+            {t.role} · {t.location}
+          </p>
+        </div>
       </div>
-    </div>
+
+      <div className="space-y-3.5 text-[15px] leading-relaxed" style={{ color: "var(--c-text)" }}>
+        <p>{t.bioPrimary}</p>
+        <p>{t.bioSecondary}</p>
+        <p style={{ color: "var(--c-muted)" }}>
+          {t.ctaLead}{" "}
+          <a
+            href={`${PUBLIC}/Muhammad Faiz Bintang Pratama - CV.pdf`}
+            download
+            className="editorial-link font-medium"
+          >
+            {t.ctaCv}
+          </a>
+          {t.ctaOr}{" "}
+          <a
+            href="mailto:faizbintang1244@gmail.com"
+            className="editorial-link font-medium"
+          >
+            faizbintang1244@gmail.com
+          </a>
+          . {t.ctaConnectLead}{" "}
+          <a
+            href="https://www.linkedin.com/in/faiz-pratama/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-link font-medium"
+          >
+            LinkedIn
+          </a>{" "}
+          {t.ctaAnd}{" "}
+          <a
+            href="https://github.com/Faizpi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-link font-medium"
+          >
+            GitHub
+          </a>
+          .
+        </p>
+      </div>
+    </header>
   );
 }

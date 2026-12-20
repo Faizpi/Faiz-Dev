@@ -1,15 +1,15 @@
 # Portfolio Muhammad Faiz Bintang Pratama
-# https://faizpratama.me/
+# https://faizpratama.my.id/
 
 User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://faizpratama.me/sitemap.xml
+Sitemap: https://faizpratama.my.id/sitemap.xml
 
 # Disallow unnecessary paths
 Disallow: /static/js/*.map
 Disallow: /static/css/*.map
 
 # Host
-Host: https://faizpratama.me/
+Host: https://faizpratama.my.id/

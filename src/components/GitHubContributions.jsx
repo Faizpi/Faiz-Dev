@@ -1,25 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "./Reveal";
 import { useLang } from "../context/LanguageContext";
 import translations from "../context/translations";
 
 const GITHUB_USERNAME = "Faizpi";
 const FIRST_CONTRIBUTION_YEAR = 2023;
+
 const MONTH_FORMATTERS = {
   en: new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }),
   id: new Intl.DateTimeFormat("id-ID", { month: "short", timeZone: "UTC" }),
 };
+
 const DATE_FORMATTERS = {
   en: new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }),
   id: new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "UTC" }),
 };
+
 const LEVEL_CLASSES = [
-  "bg-gray-100 dark:bg-white/[0.06]",
-  "bg-gray-300 dark:bg-white/20",
-  "bg-gray-400 dark:bg-white/40",
-  "bg-gray-600 dark:bg-white/60",
-  "bg-gray-900 dark:bg-white/90",
+  "bg-zinc-200 dark:bg-white/[0.07]",
+  "bg-zinc-300 dark:bg-white/25",
+  "bg-zinc-500 dark:bg-white/45",
+  "bg-zinc-700 dark:bg-white/70",
+  "bg-zinc-900 dark:bg-white/95",
 ];
 
 function getContributionLevel(count, maximum) {
@@ -42,24 +44,33 @@ function getMonthLabels(weeks, lang) {
   });
 }
 
-function ContributionSkeleton() {
+function ContributionSkeleton({ label }) {
   return (
-    <div className="space-y-2" aria-hidden="true">
-      <div className="h-2 w-3/4 animate-pulse rounded bg-black/10 dark:bg-white/10" />
-      <div className="grid grid-flow-col grid-rows-7 gap-[2px]">
+    <div className="space-y-3" role="status" aria-live="polite">
+      <p className="text-xs" style={{ color: "var(--c-muted)" }}>
+        {label}
+      </p>
+      <div className="grid grid-flow-col grid-rows-7 gap-[2px]" aria-hidden="true">
         {Array.from({ length: 371 }, (_, index) => (
-          <span key={index} className="aspect-square min-w-0 animate-pulse rounded-[1px] bg-black/10 dark:bg-white/10" />
+          <span
+            key={index}
+            className="aspect-square min-w-0 rounded-[2px] bg-zinc-200 dark:bg-white/10"
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function GitHubContributions() {
+export default function GitHubContributions() {
   const currentYear = new Date().getFullYear();
   const years = useMemo(
-    () => Array.from({ length: currentYear - FIRST_CONTRIBUTION_YEAR + 1 }, (_, index) => currentYear - index),
-    [currentYear],
+    () =>
+      Array.from(
+        { length: currentYear - FIRST_CONTRIBUTION_YEAR + 1 },
+        (_, index) => currentYear - index
+      ),
+    [currentYear]
   );
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [calendar, setCalendar] = useState(null);
@@ -96,75 +107,114 @@ function GitHubContributions() {
   }, [selectedYear, retryCount]);
 
   const weeks = calendar?.weeks ?? [];
-  const maximum = Math.max(0, ...weeks.flatMap((week) => week.contributionDays.map((day) => day.contributionCount)));
+  const maximum = Math.max(
+    0,
+    ...weeks.flatMap((week) => week.contributionDays.map((day) => day.contributionCount))
+  );
   const monthLabels = getMonthLabels(weeks, lang);
 
   return (
-    <section className="space-y-5">
-      <Reveal>
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-sm font-bold text-black dark:text-white">{t.title}</h2>
-          <span className="text-right text-xs text-gray-400 dark:text-gray-500" aria-live="polite">
-            {status === "success" ? t.total(calendar.totalContributions) : t.activity}
-          </span>
-        </div>
-      </Reveal>
+    <section
+      className="editorial-surface rounded-2xl p-5 sm:p-6"
+      aria-labelledby="contributions-heading"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2
+          id="contributions-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.title}
+        </h2>
+        <span
+          className="font-mono text-xs tabular-nums"
+          style={{ color: "var(--c-muted)" }}
+          aria-live="polite"
+        >
+          {status === "success" ? t.total(calendar.totalContributions) : t.activity}
+        </span>
+      </div>
 
-      <Reveal delay={0.08}>
-        <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={t.yearFilter}>
-          {years.map((year) => {
-            const isSelected = year === selectedYear;
-            return (
-              <button
-                key={year}
-                type="button"
-                onClick={() => setSelectedYear(year)}
-                aria-pressed={isSelected}
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
-                  isSelected
-                    ? "bg-black/10 font-semibold text-black dark:bg-white/15 dark:text-white"
-                    : "text-gray-500 hover:bg-black/5 hover:text-black dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-                }`}
-              >
-                {year}
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
+      <div
+        className="mt-4 flex flex-wrap gap-2"
+        role="group"
+        aria-label={t.yearFilter}
+      >
+        {years.map((year) => {
+          const isSelected = year === selectedYear;
+          return (
+            <button
+              key={year}
+              type="button"
+              onClick={() => setSelectedYear(year)}
+              aria-pressed={isSelected}
+              className="min-h-[44px] sm:min-h-[34px] rounded-lg px-3 py-1 font-mono text-xs font-medium tabular-nums transition-colors"
+              style={{
+                backgroundColor: isSelected ? "var(--c-pill-bg)" : "var(--c-chip)",
+                color: isSelected ? "var(--c-pill-text)" : "var(--c-text)",
+              }}
+            >
+              {year}
+            </button>
+          );
+        })}
+      </div>
 
-      <Reveal delay={0.12}>
-        <div className="rounded-xl border border-black/10 bg-black/[0.02] p-3 dark:border-white/10 dark:bg-white/[0.03]">
-          {status === "loading" && <ContributionSkeleton />}
+      <div
+        className="mt-4 rounded-xl border p-3.5"
+        style={{
+          borderColor: "var(--c-border)",
+          backgroundColor: "var(--c-bg)",
+        }}
+      >
+        {status === "loading" && <ContributionSkeleton label={t.loading(selectedYear)} />}
 
-          {status === "error" && (
-            <div className="py-5 text-center">
-              <p className="text-xs text-gray-600 dark:text-gray-400">{t.error}</p>
-              <button
-                type="button"
-                onClick={() => setRetryCount((count) => count + 1)}
-                className="mt-2 rounded-sm text-xs font-medium text-blue-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-              >
-                {t.retry}
-              </button>
-            </div>
-          )}
+        {status === "error" && (
+          <div className="py-6 text-center" role="alert">
+            <p className="text-sm" style={{ color: "var(--c-muted)" }}>
+              {t.error}
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryCount((count) => count + 1)}
+              className="editorial-link mt-2 min-h-[44px] px-3 text-sm font-medium"
+            >
+              {t.retry}
+            </button>
+          </div>
+        )}
 
-          {status === "success" && (
-            <>
-              <div className="pb-2">
+        {status === "success" && weeks.length === 0 && (
+          <p className="py-6 text-center text-sm" style={{ color: "var(--c-muted)" }}>
+            {t.empty(selectedYear)}
+          </p>
+        )}
+
+        {status === "success" && weeks.length > 0 && (
+          <>
+            <div className="overflow-x-auto pb-2">
+              <div className="min-w-[560px]">
                 <div
-                  className="mb-1 grid gap-[2px] pl-4 text-[8px] leading-none text-gray-400 dark:text-gray-500"
-                  style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
+                  className="mb-1.5 grid gap-[2px] pl-6 text-[10px] leading-none"
+                  style={{
+                    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+                    color: "var(--c-muted)",
+                  }}
                   aria-hidden="true"
                 >
                   {monthLabels.map((month, index) => (
-                    <span key={`${month}-${index}`} className="overflow-visible whitespace-nowrap">{month}</span>
+                    <span key={`${month}-${index}`} className="overflow-visible whitespace-nowrap">
+                      {month}
+                    </span>
                   ))}
                 </div>
 
-                <div className="flex gap-[3px]">
-                  <div className="grid w-3 shrink-0 grid-rows-7 gap-[2px] text-[6px] leading-none text-gray-400 dark:text-gray-500" aria-hidden="true">
+                <div className="flex gap-1">
+                  <div
+                    className="grid w-5 shrink-0 grid-rows-7 gap-[2px] text-[9px] leading-none"
+                    style={{ color: "var(--c-muted)" }}
+                    aria-hidden="true"
+                  >
                     <span />
                     <span>{t.monday}</span>
                     <span />
@@ -179,52 +229,60 @@ function GitHubContributions() {
                     role="grid"
                     aria-label={t.calendar(selectedYear)}
                   >
-                    {weeks.flatMap((week) => week.contributionDays).map((day) => {
-                      const level = getContributionLevel(day.contributionCount, maximum);
-                      const label = t.day(day.contributionCount, DATE_FORMATTERS[lang].format(new Date(`${day.date}T00:00:00Z`)));
-                      return (
-                        <span
-                          key={day.date}
-                          role="gridcell"
-                          tabIndex={0}
-                          aria-label={label}
-                          title={label}
-                          className={`aspect-square min-w-0 rounded-[1px] ${LEVEL_CLASSES[level]} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-400`}
-                        />
-                      );
-                    })}
+                    {weeks
+                      .flatMap((week) => week.contributionDays)
+                      .map((day) => {
+                        const level = getContributionLevel(day.contributionCount, maximum);
+                        const label = t.day(
+                          day.contributionCount,
+                          DATE_FORMATTERS[lang].format(new Date(`${day.date}T00:00:00Z`))
+                        );
+                        return (
+                          <span
+                            key={day.date}
+                            role="gridcell"
+                            tabIndex={0}
+                            aria-label={label}
+                            title={label}
+                            className={`aspect-square min-w-0 rounded-[2px] ${LEVEL_CLASSES[level]}`}
+                          />
+                        );
+                      })}
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-3 dark:border-white/10">
-                <p className="text-[10px] text-gray-500 dark:text-gray-400">{t.summary(calendar.totalContributions, selectedYear)}</p>
-                <div className="flex shrink-0 items-center gap-1 text-[9px] text-gray-400 dark:text-gray-500" aria-label={t.intensity}>
-                  <span>{t.less}</span>
-                  {LEVEL_CLASSES.map((className, index) => (
-                    <span key={index} className={`h-2.5 w-2.5 rounded-[2px] ${className}`} />
-                  ))}
-                  <span>{t.more}</span>
-                </div>
+            <div
+              className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs"
+              style={{ borderColor: "var(--c-border)", color: "var(--c-muted)" }}
+            >
+              <p className="font-mono tabular-nums">
+                {t.summary(calendar.totalContributions, selectedYear)}
+              </p>
+              <div className="flex shrink-0 items-center gap-1.5" aria-label={t.intensity}>
+                <span>{t.less}</span>
+                {LEVEL_CLASSES.map((className, index) => (
+                  <span key={index} className={`h-2.5 w-2.5 rounded-[2px] ${className}`} />
+                ))}
+                <span>{t.more}</span>
               </div>
-            </>
-          )}
-        </div>
-      </Reveal>
+            </div>
+          </>
+        )}
+      </div>
 
-      <Reveal delay={0.16}>
+      <div className="mt-4">
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-blue-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+          className="editorial-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium"
         >
-          {t.profile}
-          <ArrowUpRight size={13} aria-hidden="true" />
+          <span>{t.profile}</span>
+          <ArrowUpRight size={15} aria-hidden="true" />
         </a>
-      </Reveal>
+      </div>
     </section>
   );
 }
-
-export default GitHubContributions;

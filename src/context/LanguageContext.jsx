@@ -3,12 +3,23 @@ import React, { createContext, useContext, useState } from "react";
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem("lang");
+      return saved === "id" || saved === "en" ? saved : "en";
+    } catch {
+      return "en";
+    }
+  });
 
   const toggleLang = () => {
     const newLang = lang === "en" ? "id" : "en";
     setLang(newLang);
-    localStorage.setItem("lang", newLang);
+    try {
+      localStorage.setItem("lang", newLang);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
   };
 
   return (
