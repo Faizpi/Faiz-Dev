@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useLang } from "../context/LanguageContext";
 import translations from "../context/translations";
@@ -7,12 +8,30 @@ import PROJECTS from "../data/projects";
 export { PROJECTS };
 
 const CATEGORIES = ["all", "mobile", "web", "tools", "gis"];
+const PREVIEW_W = 264;
+const PREVIEW_H = 164;
+
+function clampPreviewPosition(clientX, clientY) {
+  const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 800;
+
+  let left = clientX + 20;
+  if (left + PREVIEW_W + 16 > vw) {
+    left = clientX - PREVIEW_W - 20;
+  }
+  left = Math.max(16, Math.min(left, vw - PREVIEW_W - 16));
+
+  let top = clientY - PREVIEW_H / 2;
+  top = Math.max(16, Math.min(top, vh - PREVIEW_H - 16));
+
+  return { left, top };
+}
 
 export default function Projects() {
   const { lang } = useLang();
   const t = translations[lang].work;
   const [category, setCategory] = useState("all");
-  const [preview, setPreview] = useState({ src: null, alt: "", x: 0, y: 0 });
+  const [preview, setPreview] = useState(null);
 
   const filteredProjects =
     category === "all"
@@ -24,27 +43,56 @@ export default function Projects() {
       ? PROJECTS.length
       : PROJECTS.filter((project) => project.category === key).length;
 
-  const handleRowEnter = (project, event) => {
+  useEffect(() => {
+    const clear = () => setPreview(null);
+    window.addEventListener("scroll", clear, { passive: true });
+    return () => window.removeEventListener("scroll", clear);
+  }, []);
+
+  const updatePreview = (project, event) => {
     if (!project.image) {
-      setPreview({ src: null, alt: "", x: 0, y: 0 });
+      setPreview(null);
       return;
     }
+    const { left, top } = clampPreviewPosition(event.clientX, event.clientY);
     setPreview({
       src: project.image,
       alt: project.title,
-      x: event.clientX,
-      y: event.clientY,
+      left,
+      top,
     });
   };
 
-  const handleRowMove = (event) => {
-    if (!preview.src) return;
-    setPreview((prev) => ({ ...prev, x: event.clientX, y: event.clientY }));
+  const handleRowLeave = () => {
+    setPreview(null);
   };
 
-  const handleRowLeave = () => {
-    setPreview({ src: null, alt: "", x: 0, y: 0 });
-  };
+  const previewPortal =
+    preview && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="pointer-events-none fixed left-0 top-0 z-40 hidden md:block"
+            style={{
+              transform: `translate3d(${preview.left}px, ${preview.top}px, 0)`,
+              transition: "transform 90ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+            aria-hidden="true"
+          >
+            <img
+              src={preview.src}
+              alt={preview.alt}
+              className="rounded-xl object-cover"
+              style={{
+                width: `${PREVIEW_W}px`,
+                height: `${PREVIEW_H}px`,
+                boxShadow: "var(--sh-preview)",
+                backgroundColor: "var(--c-surface)",
+              }}
+            />
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <div className="space-y-6">
@@ -76,7 +124,10 @@ export default function Projects() {
               <button
                 key={key}
                 type="button"
-                onClick={() => setCategory(key)}
+                onClick={() => {
+                  setCategory(key);
+                  setPreview(null);
+                }}
                 aria-pressed={active}
                 className="min-h-[44px] sm:min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-300 ease-out active:scale-[0.96]"
                 style={{
@@ -119,9 +170,9 @@ export default function Projects() {
               return (
                 <li
                   key={project.id}
-                  className="row-item"
-                  onMouseEnter={(e) => handleRowEnter(project, e)}
-                  onMouseMove={handleRowMove}
+                  className="row-item rounded-xl px-2 -mx-2"
+                  onMouseEnter={(e) => updatePreview(project, e)}
+                  onMouseMove={(e) => updatePreview(project, e)}
                 >
                   <div className="flex items-start justify-between gap-3 py-4">
                     <a
@@ -244,28 +295,7 @@ export default function Projects() {
         </dl>
       </section>
 
-      {preview.src && (
-        <div
-          className="pointer-events-none fixed left-0 top-0 z-40 hidden md:block"
-          style={{
-            transform: `translate3d(${Math.min(preview.x + 22, window.innerWidth - 296)}px, ${Math.max(
-              16,
-              Math.min(preview.y - 72, window.innerHeight - 190)
-            )}px, 0)`,
-          }}
-          aria-hidden="true"
-        >
-          <img
-            src={preview.src}
-            alt={preview.alt}
-            className="h-40 w-64 rounded-xl object-cover"
-            style={{
-              boxShadow: "var(--sh-preview)",
-              backgroundColor: "var(--c-surface)",
-            }}
-          />
-        </div>
-      )}
+      {previewPortal}
     </div>
   );
 }

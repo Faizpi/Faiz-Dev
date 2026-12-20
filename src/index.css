@@ -127,8 +127,8 @@
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
-    transform: translateY(0) scale(1);
+    filter: none;
+    transform: none;
   }
 }
 
@@ -144,8 +144,8 @@
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
-    transform: translateY(0);
+    filter: none;
+    transform: none;
   }
 }
 
@@ -199,13 +199,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .row-list:hover .row-item {
-    opacity: 0.48;
-  }
-
-  .row-list .row-item:hover,
-  .row-list .row-item:focus-within {
-    opacity: 1;
+  .row-list .row-item:hover {
+    background-color: var(--c-hover);
   }
 }
 

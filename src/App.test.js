@@ -41,19 +41,19 @@ test("renders all 13 projects in chronological order and omits GitHub link on Hi
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
-    "Super Camp Banten Merebut Garuda",
-    "Office Previewer for Antigravity",
-    "OneWallet",
-    "Kalender Haid (Pi-Cycle)",
-    "GIS Limbah Jakarta 2023-2025",
-    "Finary",
     "Bank Sampah Desa Sindangheula",
-    "Yulia APP",
+    "OneWallet",
+    "Super Camp Banten Merebut Garuda",
     "Hibiscus Efsya Accounting, POS & Inventory App",
     "Hibiscusefsya Landingpage",
     "MBK Hibiscusefsya Katalog",
-    "Amara Baby Shop",
+    "Yulia APP",
+    "Finary",
+    "Kalender Haid (Pi-Cycle)",
     "STB Label Cable Plant 1",
+    "GIS Limbah Jakarta 2023-2025",
+    "Office Previewer for Antigravity",
+    "Amara Baby Shop",
   ]);
 
   expect(
