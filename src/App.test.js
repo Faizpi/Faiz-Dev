@@ -91,7 +91,8 @@ test("switches between Work, Experience, Skills, and Contact tabs", () => {
 
   fireEvent.click(screen.getByRole("tab", { name: "Experience" }));
   const expPanel = screen.getByRole("tabpanel");
-  expect(within(expPanel).getByRole("heading", { name: /work experience/i })).toBeInTheDocument();
+  expect(within(expPanel).getByRole("heading", { name: /internship experience/i })).toBeInTheDocument();
+  expect(within(expPanel).getByRole("heading", { name: /freelance experience/i })).toBeInTheDocument();
   expect(within(expPanel).getByText(/PT Krakatau Information Technology/i)).toBeInTheDocument();
   expect(within(expPanel).getByRole("button", { name: /show all 19 certifications/i })).toBeInTheDocument();
 

@@ -73,14 +73,15 @@ const translations = {
       tabOrganizations: "Organizations",
       tabAwards: "Certifications",
 
-      sectionWorkExperience: "Work experience",
+      sectionInternshipExperience: "Internship experience",
+      sectionFreelanceExperience: "Freelance experience",
       sectionEducation: "Education & programs",
       sectionOrganizations: "Organizations",
       sectionCertifications: "Certifications & trainings",
       showAllCerts: (count) => `Show all ${count} certifications`,
       showFewerCerts: "Show fewer certifications",
 
-      work: [
+      internships: [
         {
           logo: "kit.png",
           alt: "Krakatau IT Logo",
@@ -89,22 +90,9 @@ const translations = {
           company: "PT Krakatau Information Technology · Cilegon, Banten · On-site",
           bullets: [
             "Contributed to internal digital transformation initiatives and Flutter mobile application development.",
+            "Collaborated with engineering teams to translate operational requirements into reusable mobile components.",
           ],
           tags: ["Flutter", "Mobile Applications"],
-        },
-        {
-          logo: "Faiz.png",
-          alt: "Freelance Developer",
-          period: "Nov 2025 - Present",
-          title: "Freelance Web & Mobile Developer",
-          company: "Self-Employed · Remote",
-          bullets: [
-            "Built Super Camp Banten Merebut Garuda (supercamp.prov-banten.id), Bank Sampah Desa Sindangheula (Laravel, Livewire, Filament), and automated GIS Limbah Jakarta 2023-2025 spatial mapping in ArcGIS Pro & Python.",
-            "Built Hibiscus Efsya Accounting, POS & Inventory across web and mobile using Laravel and Flutter with multi-warehouse RBAC and financial reporting.",
-            "Delivered Hibiscusefsya company profile and online bodycare catalog integrated with a Laravel CMS admin panel.",
-            "Built Yulia APP for PLN outsourced workforce attendance, overtime, and SPPD tracking, plus Amara Baby Shop mobile POS with Firebase.",
-          ],
-          tags: ["Flutter", "Laravel", "React", "ArcGIS Pro"],
         },
         {
           logo: "SIK.png",
@@ -117,6 +105,25 @@ const translations = {
             "Reduced manual labeling steps and data entry errors across production cable tracking.",
           ],
           tags: ["Laravel", "MySQL", "Bootstrap"],
+        },
+      ],
+
+      freelance: [
+        {
+          logo: "Faiz.png",
+          alt: "Freelance Developer",
+          period: "Nov 2025 - Present",
+          title: "Freelance Web & Mobile Developer",
+          company: "Independent · Remote",
+          bullets: [
+            "Super Camp Banten Merebut Garuda (supercamp.prov-banten.id): Real-time provincial scholarship readiness monitoring portal tracking 8-component SRS scoring, Early Warning System SLA alerts, 6-month mentorship roadmaps, and mentor document vaults.",
+            "Bank Sampah Desa Sindangheula: Digital village waste bank platform (Laravel, Livewire, Filament) managing resident deposits, account balances, scheduled pickups, dynamic pricing, and verifiable digital receipts.",
+            "GIS Limbah Jakarta 2023-2025: Automated ArcGIS Pro 3.4 & Python spatial pipeline allocating 2,886 hazardous waste reporting units across Jakarta's five municipalities and producing 36 print-ready thematic and sector maps.",
+            "Hibiscus Efsya Accounting, POS & Inventory: Multi-warehouse RBAC web and mobile platform (Laravel, Flutter, MySQL) covering sales, invoicing, receivables/payables, batch stock opname, thermal receipts, and financial statements.",
+            "Hibiscusefsya Company Profile & MBK Bodycare Catalog: Official brand website and dynamic online product catalog (React, Tailwind CSS) integrated with a custom Laravel CMS admin panel.",
+            "Yulia APP & Amara Baby Shop: Mobile workforce operations app for PLN outsourced personnel (attendance, overtime, SPPD travel) and retail mobile POS & inventory app (Flutter, Laravel, Firebase).",
+          ],
+          tags: ["Flutter", "Laravel", "React", "Livewire", "ArcGIS Pro"],
         },
       ],
 
@@ -310,14 +317,15 @@ const translations = {
       tabOrganizations: "Organisasi",
       tabAwards: "Sertifikasi",
 
-      sectionWorkExperience: "Pengalaman kerja",
+      sectionInternshipExperience: "Pengalaman magang",
+      sectionFreelanceExperience: "Pengalaman freelance",
       sectionEducation: "Pendidikan & program",
       sectionOrganizations: "Organisasi",
       sectionCertifications: "Sertifikasi & pelatihan",
       showAllCerts: (count) => `Tampilkan semua ${count} sertifikasi`,
       showFewerCerts: "Ringkas daftar sertifikasi",
 
-      work: [
+      internships: [
         {
           logo: "kit.png",
           alt: "Logo Krakatau IT",
@@ -326,22 +334,9 @@ const translations = {
           company: "PT Krakatau Information Technology · Cilegon, Banten · On-site",
           bullets: [
             "Berkontribusi dalam inisiatif transformasi digital internal dan pengembangan aplikasi mobile berbasis Flutter.",
+            "Berkolaborasi dengan tim engineering menerjemahkan kebutuhan operasional menjadi komponen mobile yang dapat digunakan ulang.",
           ],
           tags: ["Flutter", "Aplikasi Mobile"],
-        },
-        {
-          logo: "Faiz.png",
-          alt: "Developer Freelance",
-          period: "Nov 2025 - Sekarang",
-          title: "Freelance Web & Mobile Developer",
-          company: "Independen · Remote",
-          bullets: [
-            "Membangun Super Camp Banten Merebut Garuda (supercamp.prov-banten.id), Bank Sampah Desa Sindangheula (Laravel, Livewire, Filament), serta otomasi pemetaan spasial GIS Limbah Jakarta 2023-2025 dengan ArcGIS Pro & Python.",
-            "Membangun Hibiscus Efsya Accounting, POS & Inventory lintas web dan mobile menggunakan Laravel dan Flutter dengan RBAC multi-gudang serta laporan keuangan.",
-            "Merilis landing page dan katalog produk bodycare Hibiscusefsya yang terintegrasi dengan admin panel CMS Laravel.",
-            "Mengembangkan Yulia APP untuk absensi, lembur, dan SPPD tenaga alih daya PLN, serta aplikasi POS mobile Amara Baby Shop dengan Firebase.",
-          ],
-          tags: ["Flutter", "Laravel", "React", "ArcGIS Pro"],
         },
         {
           logo: "SIK.png",
@@ -354,6 +349,25 @@ const translations = {
             "Mengurangi proses pelabelan manual dan kesalahan pencatatan data pada jalur produksi kabel.",
           ],
           tags: ["Laravel", "MySQL", "Bootstrap"],
+        },
+      ],
+
+      freelance: [
+        {
+          logo: "Faiz.png",
+          alt: "Developer Freelance",
+          period: "Nov 2025 - Sekarang",
+          title: "Freelance Web & Mobile Developer",
+          company: "Independen · Remote",
+          bullets: [
+            "Super Camp Banten Merebut Garuda (supercamp.prov-banten.id): Portal pemantauan kesiapan beasiswa real-time Provinsi Banten dengan skor SRS 8 komponen, alert Early Warning System berbasis SLA, roadmap 6 bulan, dan brankas dokumen mentor.",
+            "Bank Sampah Desa Sindangheula: Platform bank sampah digital desa (Laravel, Livewire, Filament) untuk setoran warga, saldo, jadwal penjemputan, harga dinamis, dan bukti transaksi digital terverifikasi.",
+            "GIS Limbah Jakarta 2023-2025: Otomasi pemetaan spasial ArcGIS Pro 3.4 & Python terhadap 2.886 unit pelaporan limbah B3 di lima kota Jakarta dengan 36 lembar peta tematik dan sektor siap cetak.",
+            "Hibiscus Efsya Accounting, POS & Inventory: Sistem web & mobile multi-gudang berarsitektur RBAC (Laravel, Flutter, MySQL) untuk penjualan, invoice, piutang/hutang, stock opname batch, struk thermal, dan laporan keuangan lengkap.",
+            "Hibiscusefsya Company Profile & Katalog MBK Bodycare: Landing page resmi dan katalog produk online dinamis (React, Tailwind CSS) yang terhubung ke admin panel CMS Laravel.",
+            "Yulia APP & Amara Baby Shop: Aplikasi operasional tenaga alih daya PLN (absensi, lembur, SPPD) serta aplikasi POS & inventaris mobile untuk toko perlengkapan bayi (Flutter, Laravel, Firebase).",
+          ],
+          tags: ["Flutter", "Laravel", "React", "Livewire", "ArcGIS Pro"],
         },
       ],
 

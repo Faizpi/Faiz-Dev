@@ -217,16 +217,46 @@ export default function Experience() {
 
   return (
     <div className="space-y-6">
-      <section className="editorial-surface rounded-2xl p-5 sm:p-6" aria-labelledby="work-exp-heading">
+      <section
+        className="editorial-surface rounded-2xl p-5 sm:p-6"
+        aria-labelledby="internship-exp-heading"
+      >
         <h2
-          id="work-exp-heading"
+          id="internship-exp-heading"
           className="text-base font-semibold tracking-tight"
           style={{ color: "var(--c-heading)" }}
         >
-          {t.sectionWorkExperience}
+          {t.sectionInternshipExperience}
         </h2>
         <ul className="editorial-divide mt-3">
-          {t.work.map((item, idx) => (
+          {t.internships.map((item, idx) => (
+            <TimelineItem
+              key={idx}
+              logo={`${PUBLIC}/${item.logo}`}
+              alt={item.alt}
+              period={item.period}
+              title={item.title}
+              subtitle={item.company}
+              bullets={item.bullets}
+              tags={item.tags}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section
+        className="editorial-surface rounded-2xl p-5 sm:p-6"
+        aria-labelledby="freelance-exp-heading"
+      >
+        <h2
+          id="freelance-exp-heading"
+          className="text-base font-semibold tracking-tight"
+          style={{ color: "var(--c-heading)" }}
+        >
+          {t.sectionFreelanceExperience}
+        </h2>
+        <ul className="editorial-divide mt-3">
+          {t.freelance.map((item, idx) => (
             <TimelineItem
               key={idx}
               logo={`${PUBLIC}/${item.logo}`}
