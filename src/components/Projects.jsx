@@ -166,6 +166,9 @@ export default function Projects() {
                 typeof project.subtitle === "string"
                   ? project.subtitle
                   : project.subtitle[lang];
+              const impact =
+                project.impact &&
+                (typeof project.impact === "string" ? project.impact : project.impact[lang]);
 
               return (
                 <li
@@ -208,8 +211,16 @@ export default function Projects() {
                             {subtitle}
                           </span>
                         </div>
+                        {impact && (
+                          <p
+                            className="mt-1 text-xs font-medium"
+                            style={{ color: "var(--c-text)" }}
+                          >
+                            {impact}
+                          </p>
+                        )}
                         <p
-                          className="mt-1.5 font-mono text-xs tabular-nums"
+                          className="mt-1 font-mono text-xs tabular-nums"
                           style={{ color: "var(--c-muted)" }}
                         >
                           {project.org} · {project.year} · {project.tags.slice(0, 3).join(", ")}

@@ -12,6 +12,9 @@ export default function ProjectDetail({ project }) {
   const subtitle =
     typeof project.subtitle === "string" ? project.subtitle : project.subtitle[lang];
   const desc = typeof project.desc === "string" ? project.desc : project.desc[lang];
+  const impact =
+    project.impact &&
+    (typeof project.impact === "string" ? project.impact : project.impact[lang]);
   const gallery = project.gallery ?? [];
 
   useEffect(() => {
@@ -69,6 +72,19 @@ export default function ProjectDetail({ project }) {
           <p className="text-[15px] leading-relaxed" style={{ color: "var(--c-text)" }}>
             {desc}
           </p>
+
+          {impact && (
+            <div
+              className="rounded-xl border px-4 py-3 text-sm font-medium"
+              style={{
+                borderColor: "var(--c-border)",
+                backgroundColor: "var(--c-surface)",
+                color: "var(--c-heading)",
+              }}
+            >
+              {impact}
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-2 pt-1">
             {project.tags.map((tag) => (
