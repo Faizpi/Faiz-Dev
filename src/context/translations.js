@@ -7,9 +7,9 @@ const translations = {
       role: "Web, Mobile & UI/UX Developer",
       location: "Tangerang, Indonesia",
       bioPrimary:
-        "Informatics undergraduate at Universitas Sultan Ageng Tirtayasa (GPA 3.91 / 4.00) with 2 enterprise internships and 13 shipped products across Flutter, React, Laravel, and Python.",
+        "Software engineer with production experience in Flutter, Laravel, and React, specializing in offline-first mobile apps and full-stack web systems.",
       bioSecondary:
-        "Interned at PT Krakatau Information Technology and PT Sumi Indo Kabel Tbk, completed 946 hours at DBS Coding Camp and 90+ hours at IDCamp Indosat, and delivered offline-first mobile apps, multi-warehouse RBAC POS systems, provincial monitoring dashboards, and MCP developer tooling.",
+        "Built real-time provincial scholarship monitoring for Banten Province, multi-warehouse RBAC POS and accounting software, and automated Python/ArcGIS pipelines, backed by enterprise internships at PT Krakatau Information Technology and PT Sumi Indo Kabel Tbk.",
       ctaLead: "View my",
       ctaCv: "CV",
       ctaOr: ", email me at",
@@ -252,9 +252,9 @@ const translations = {
       role: "Pengembang Web, Mobile & UI/UX",
       location: "Tangerang, Indonesia",
       bioPrimary:
-        "Mahasiswa S1 Informatika Universitas Sultan Ageng Tirtayasa (IPK 3,91 / 4,00) dengan 2 pengalaman magang perusahaan dan 13 produk rilis lintas Flutter, React, Laravel, dan Python.",
+        "Software engineer dengan pengalaman produksi di Flutter, Laravel, dan React, berfokus pada aplikasi mobile offline-first dan sistem web full-stack.",
       bioSecondary:
-        "Pernah magang di PT Krakatau Information Technology dan PT Sumi Indo Kabel Tbk, menyelesaikan 946 jam Coding Camp DBS Foundation dan 90+ jam IDCamp Indosat, serta membangun aplikasi mobile offline-first, POS akuntansi RBAC multi-gudang, dashboard monitoring provinsi, dan plugin MCP.",
+        "Membangun sistem pemantauan beasiswa real-time Provinsi Banten, perangkat lunak POS & akuntansi RBAC multi-gudang, serta otomasi peta Python/ArcGIS, dilengkapi pengalaman magang di PT Krakatau Information Technology dan PT Sumi Indo Kabel Tbk.",
       ctaLead: "Lihat",
       ctaCv: "CV",
       ctaOr: ", kirim email ke",

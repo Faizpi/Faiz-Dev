@@ -42,12 +42,12 @@ test("renders all 13 projects in chronological order and omits GitHub link on Hi
 
   expect(projectTitles).toEqual([
     "Bank Sampah Desa Sindangheula",
-    "OneWallet",
     "Super Camp Banten Merebut Garuda",
     "Hibiscus Efsya Accounting, POS & Inventory App",
     "Hibiscusefsya Landingpage",
     "MBK Hibiscusefsya Katalog",
     "Yulia APP",
+    "OneWallet",
     "Finary",
     "Kalender Haid (Pi-Cycle)",
     "STB Label Cable Plant 1",

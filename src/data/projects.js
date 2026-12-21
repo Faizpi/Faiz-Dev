@@ -28,36 +28,6 @@ export const PROJECTS = [
     link: "https://github.com/Faizpi/banksampahsindangheula",
   },
   {
-    id: 11,
-    year: "2026",
-    org: "Personal Product",
-    category: "mobile",
-    image: `${PUBLIC}/OneWallet/thumbnail.png`,
-    gallery: [
-      `${PUBLIC}/OneWallet/detail-project/01_home_and_capture.png`,
-      `${PUBLIC}/OneWallet/detail-project/02_auto_notif_and_analytics.png`,
-      `${PUBLIC}/OneWallet/detail-project/03_cards_bills_books.png`,
-      `${PUBLIC}/OneWallet/detail-project/04_dark_mode_and_settings.png`,
-      `${PUBLIC}/OneWallet/detail-project/05_security_and_notif_hub.png`,
-      `${PUBLIC}/OneWallet/detail-project/06_excel_report.png`,
-    ],
-    title: "OneWallet",
-    subtitle: {
-      en: "Offline Personal Finance & Quick-Capture App",
-      id: "Aplikasi Keuangan Pribadi Offline & Catat Cepat",
-    },
-    impact: {
-      en: "4 capture modes · 3-sheet Excel export · 6 themes · 100% offline",
-      id: "4 mode catat · Export Excel 3 sheet · 6 tema · 100% offline",
-    },
-    desc: {
-      en: "Cut daily expense-logging friction in a 100% offline Flutter and SQLite app supporting 4 input modes: plain-text shorthand parser, voice dictation, Google ML Kit OCR receipt scanning, and automatic Android bank/e-wallet notification capture with OTP/promo filtering. Includes card stacks, recurring bills calendar, activity heatmaps, 3-sheet styled Excel (.xlsx) exports, 6 Light/Dark themes, 4-digit PIN lock, and Android floating bubble entry.",
-      id: "Mempercepat pencatatan keuangan harian lewat aplikasi Flutter & SQLite 100% offline dengan 4 mode input: parser teks singkat, dikte suara, scan struk Google ML Kit OCR, dan auto-catat notifikasi bank/e-wallet dengan filter OTP/promo. Dilengkapi tumpukan kartu, kalender tagihan, heatmap aktivitas, export Excel (.xlsx) 3 sheet, 6 tema Light/Dark, kunci PIN 4 digit, dan floating bubble Android.",
-    },
-    tags: ["Flutter", "SQLite", "ML Kit OCR", "Speech-to-Text", "Excel Export"],
-    link: "https://github.com/Faizpi/OneWallet",
-  },
-  {
     id: 13,
     year: "2026",
     org: "Pemprov Banten",
@@ -186,6 +156,36 @@ export const PROJECTS = [
       id: "Mendigitalisasi 4 alur kerja harian tenaga alih daya PLN (absensi harian, input kegiatan, pengajuan lembur, dan perjalanan dinas SPPD) beserta rekap operasional menggunakan Flutter, Laravel, dan REST API.",
     },
     tags: ["Flutter", "Laravel", "REST API"],
+  },
+  {
+    id: 11,
+    year: "2026",
+    org: "Personal Product",
+    category: "mobile",
+    image: `${PUBLIC}/OneWallet/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/OneWallet/detail-project/01_home_and_capture.png`,
+      `${PUBLIC}/OneWallet/detail-project/02_auto_notif_and_analytics.png`,
+      `${PUBLIC}/OneWallet/detail-project/03_cards_bills_books.png`,
+      `${PUBLIC}/OneWallet/detail-project/04_dark_mode_and_settings.png`,
+      `${PUBLIC}/OneWallet/detail-project/05_security_and_notif_hub.png`,
+      `${PUBLIC}/OneWallet/detail-project/06_excel_report.png`,
+    ],
+    title: "OneWallet",
+    subtitle: {
+      en: "Offline Personal Finance & Quick-Capture App",
+      id: "Aplikasi Keuangan Pribadi Offline & Catat Cepat",
+    },
+    impact: {
+      en: "4 capture modes · 3-sheet Excel export · 6 themes · 100% offline",
+      id: "4 mode catat · Export Excel 3 sheet · 6 tema · 100% offline",
+    },
+    desc: {
+      en: "Cut daily expense-logging friction in a 100% offline Flutter and SQLite app supporting 4 input modes: plain-text shorthand parser, voice dictation, Google ML Kit OCR receipt scanning, and automatic Android bank/e-wallet notification capture with OTP/promo filtering. Includes card stacks, recurring bills calendar, activity heatmaps, 3-sheet styled Excel (.xlsx) exports, 6 Light/Dark themes, 4-digit PIN lock, and Android floating bubble entry.",
+      id: "Mempercepat pencatatan keuangan harian lewat aplikasi Flutter & SQLite 100% offline dengan 4 mode input: parser teks singkat, dikte suara, scan struk Google ML Kit OCR, dan auto-catat notifikasi bank/e-wallet dengan filter OTP/promo. Dilengkapi tumpukan kartu, kalender tagihan, heatmap aktivitas, export Excel (.xlsx) 3 sheet, 6 tema Light/Dark, kunci PIN 4 digit, dan floating bubble Android.",
+    },
+    tags: ["Flutter", "SQLite", "ML Kit OCR", "Speech-to-Text", "Excel Export"],
+    link: "https://github.com/Faizpi/OneWallet",
   },
   {
     id: 8,
