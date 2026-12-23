@@ -342,6 +342,89 @@ export const PROJECTS = [
     tags: ["Flutter", "Firebase"],
     link: "https://github.com/Faizpi/babyshop",
   },
+  {
+    id: 14,
+    year: "2026",
+    org: "Computer Vision Lab",
+    category: "ml",
+    image: `${PUBLIC}/Yoru Vision/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Yoru Vision/detail-project/1.png`,
+      `${PUBLIC}/Yoru Vision/detail-project/2.png`,
+      `${PUBLIC}/Yoru Vision/detail-project/3.png`,
+      `${PUBLIC}/Yoru Vision/detail-project/4.png`,
+      `${PUBLIC}/Yoru Vision/detail-project/5.png`,
+    ],
+    title: "Yoru Vision",
+    subtitle: {
+      en: "Browser-Native Digital Image Processing & Vision Lab",
+      id: "Laboratorium Pengolahan Citra Digital & Computer Vision di Browser",
+    },
+    impact: {
+      en: "12 CV modules · 80-class COCO-SSD AI · Tesseract OCR · Zero backend",
+      id: "12 modul CV · AI COCO-SSD 80 kelas · OCR Tesseract · Tanpa backend",
+    },
+    desc: {
+      en: "Built a 100% browser-native digital image processing lab in Next.js 16, React 19, TypeScript, and Tailwind CSS v4 with 12 interactive modules. Combines TensorFlow.js COCO-SSD object detection (80 classes) and Tesseract.js OCR with pure TypeScript Canvas implementations of 2D FFT, Canny/Sobel/Harris edge detection, ELA forensics, LSB steganography, morphological operations, and geometric transforms.",
+      id: "Membangun laboratorium pengolahan citra digital 100% di sisi browser menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS v4 dengan 12 modul interaktif. Menggabungkan deteksi objek TensorFlow.js COCO-SSD (80 kelas) dan OCR Tesseract.js bersama implementasi TypeScript Canvas murni untuk FFT 2D, deteksi tepi Canny/Sobel/Harris, forensik ELA, steganografi LSB, morfologi, dan transformasi geometri.",
+    },
+    tags: ["Next.js", "TypeScript", "TensorFlow.js", "Tesseract.js", "Canvas API"],
+    link: "https://github.com/Faizpi/yoruvision",
+  },
+  {
+    id: 15,
+    year: "2026",
+    org: "Machine Learning App",
+    category: "ml",
+    image: `${PUBLIC}/Diabetes Early Detection/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Diabetes Early Detection/detail-project/1.png`,
+      `${PUBLIC}/Diabetes Early Detection/detail-project/2.png`,
+      `${PUBLIC}/Diabetes Early Detection/detail-project/3.png`,
+    ],
+    title: "Diabetes Early Detection ML",
+    subtitle: {
+      en: "Leakage-Free Clinical Risk Classification Pipeline",
+      id: "Pipeline Klasifikasi Risiko Dini Diabetes Bebas Kebocoran Data",
+    },
+    impact: {
+      en: "768 patient records · 3 classifiers · 0.8302 ROC-AUC · 74.68% accuracy",
+      id: "768 data pasien · 3 classifier · ROC-AUC 0,8302 · Akurasi 74,68%",
+    },
+    desc: {
+      en: "Engineered a leakage-free scikit-learn classification pipeline and Streamlit web app on the Pima Indians Diabetes dataset (768 patients, 8 clinical features). Replaces impossible zero readings with train-split median imputation and standardization, benchmarking Gradient Boosting (0.8302 ROC-AUC, 74.68% accuracy), Random Forest, and Logistic Regression with ROC curves, confusion matrices, adjustable screening thresholds, and Altair EDA.",
+      id: "Membangun pipeline klasifikasi scikit-learn bebas data leakage dan aplikasi web Streamlit pada dataset Pima Indians Diabetes (768 pasien, 8 fitur klinis). Mengganti nilai nol fisiologis tidak valid dengan imputasi median dan standardisasi khusus data latih, membandingkan Gradient Boosting (ROC-AUC 0,8302, akurasi 74,68%), Random Forest, dan Logistic Regression lengkap dengan kurva ROC, confusion matrix, ambang skrining, dan grafik EDA Altair.",
+    },
+    tags: ["Python", "scikit-learn", "Streamlit", "Altair"],
+    link: "https://github.com/Faizpi/diabetes-early-detection-ml",
+  },
+  {
+    id: 16,
+    year: "2026",
+    org: "Machine Learning App",
+    category: "ml",
+    image: `${PUBLIC}/West Java Diabetes Clustering/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/West Java Diabetes Clustering/detail-project/1.png`,
+      `${PUBLIC}/West Java Diabetes Clustering/detail-project/2.png`,
+      `${PUBLIC}/West Java Diabetes Clustering/detail-project/3.png`,
+    ],
+    title: "West Java Diabetes Clustering",
+    subtitle: {
+      en: "Regional K-Means Health Segmentation Dashboard",
+      id: "Dashboard Segmentasi Wilayah Diabetes Jawa Barat (K-Means)",
+    },
+    impact: {
+      en: "19 regencies/cities · 2019-2021 · 0.4041 Silhouette · 0.8905 DBI (k=3)",
+      id: "19 kabupaten/kota · 2019-2021 · Silhouette 0,4041 · DBI 0,8905 (k=3)",
+    },
+    desc: {
+      en: "Built an interactive Streamlit and scikit-learn K-Means clustering dashboard analyzing 57 regional health records across 19 West Java regencies and cities (2019-2021) by diabetes cases, BPJS enrollment, and Puskesmas counts. Includes automatic Excel header normalization, deterministic cluster ranking, 2D PCA projection, Elbow and Silhouette curves (k=2..8), yearly regional breakdowns, and clustered CSV export.",
+      id: "Membangun dashboard clustering K-Means interaktif dengan Streamlit dan scikit-learn untuk memetakan 57 catatan kesehatan di 19 kabupaten/kota Jawa Barat (2019-2021) berdasarkan kasus diabetes, peserta BPJS, dan jumlah Puskesmas. Mendukung normalisasi header Excel otomatis, pengurutan cluster deterministik, proyeksi PCA 2D, kurva Elbow & Silhouette (k=2..8), rincian tahunan, dan ekspor CSV.",
+    },
+    tags: ["Python", "K-Means", "scikit-learn", "Streamlit", "PCA"],
+    link: "https://github.com/Faizpi/west-java-diabetes-clustering",
+  },
 ];
 
 export default PROJECTS;

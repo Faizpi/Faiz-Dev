@@ -7,7 +7,7 @@ import PROJECTS from "../data/projects";
 
 export { PROJECTS };
 
-const CATEGORIES = ["all", "mobile", "web", "tools", "gis"];
+const CATEGORIES = ["all", "mobile", "web", "ml", "tools", "gis"];
 const PREVIEW_W = 264;
 const PREVIEW_H = 164;
 

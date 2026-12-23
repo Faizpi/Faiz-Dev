@@ -26,10 +26,10 @@ test("renders portfolio owner name and CV link without Oxford label", () => {
   expect(screen.queryByText(/oxford/i)).not.toBeInTheDocument();
 });
 
-test("renders all 13 projects in chronological order and omits GitHub link on Hibiscus Efsya POS", () => {
+test("renders all 16 projects in order and omits GitHub link on Hibiscus Efsya POS", () => {
   render(<App />);
 
-  expect(screen.getByText("13 projects")).toBeInTheDocument();
+  expect(screen.getByText("16 projects")).toBeInTheDocument();
 
   const projectsSection = screen
     .getByRole("heading", { name: /selected projects/i })
@@ -54,6 +54,9 @@ test("renders all 13 projects in chronological order and omits GitHub link on Hi
     "GIS Limbah Jakarta 2023-2025",
     "Office Previewer for Antigravity",
     "Amara Baby Shop",
+    "Yoru Vision",
+    "Diabetes Early Detection ML",
+    "West Java Diabetes Clustering",
   ]);
 
   expect(
@@ -69,8 +72,14 @@ test("renders all 13 projects in chronological order and omits GitHub link on Hi
   ).toHaveAttribute("href", "https://github.com/Faizpi/officepreviewer-antigravity");
 });
 
-test("filters projects by category including Tools & Plugins", () => {
+test("filters projects by category including AI & ML and Tools & Plugins", () => {
   render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: /ai & ml/i }));
+  expect(screen.getByText("3 projects")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Yoru Vision" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Diabetes Early Detection ML" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "West Java Diabetes Clustering" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /tools & plugins/i }));
   expect(screen.getByText("1 project")).toBeInTheDocument();
@@ -83,7 +92,7 @@ test("filters projects by category including Tools & Plugins", () => {
   expect(screen.getByRole("heading", { name: "GIS Limbah Jakarta 2023-2025" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /all/i }));
-  expect(screen.getByText("13 projects")).toBeInTheDocument();
+  expect(screen.getByText("16 projects")).toBeInTheDocument();
 });
 
 test("switches between Work, Experience, Skills, and Contact tabs", () => {
@@ -114,12 +123,10 @@ test("renders Banten Supercamp and Office Previewer detail pages from project ha
   expect(screen.getAllByRole("img")).toHaveLength(4);
   unmount();
 
-  window.location.hash = "#project-12";
+  window.location.hash = "#project-14";
   render(<App />);
-  expect(
-    screen.getByRole("heading", { name: "Office Previewer for Antigravity" })
-  ).toBeInTheDocument();
-  expect(screen.getAllByRole("img")).toHaveLength(4);
+  expect(screen.getByRole("heading", { name: "Yoru Vision" })).toBeInTheDocument();
+  expect(screen.getAllByRole("img")).toHaveLength(5);
 });
 
 test("defaults to dark theme and toggles cleanly to light theme and Bahasa Indonesia", () => {
