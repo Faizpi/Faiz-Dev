@@ -2,6 +2,36 @@ const PUBLIC = process.env.PUBLIC_URL || "";
 
 export const PROJECTS = [
   {
+    id: 17,
+    year: "2026",
+    org: "Open-Source Developer Tool",
+    category: "tools",
+    image: `${PUBLIC}/Thermal Studio/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Thermal Studio/detail-project/1.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/2.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/3.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/4.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/5.png`,
+    ],
+    title: "Thermal Studio",
+    subtitle: {
+      en: "Zero-Backend Thermal Receipt, Barcode Label IDE & POS Code Generator",
+      id: "IDE Desain Struk Thermal, Label Barcode & Generator Kode POS Tanpa Backend",
+    },
+    impact: {
+      en: "3 protocols (ESC/POS, TSPL2, ZPL II) · 3 codegen targets · 4 print transports · 21/21 Vitest",
+      id: "3 protokol (ESC/POS, TSPL2, ZPL II) · 3 target codegen · 4 transport cetak · 21/21 Vitest",
+    },
+    desc: {
+      en: "Architected an open-source, zero-backend thermal receipt simulator and warehouse barcode label IDE as a pnpm TypeScript monorepo (@thermal-studio/core + React 19/Vite/Zustand studio), backed by 21/21 Vitest unit tests. Simulates hardware-accurate 58mm/80mm column wrapping (32/42/48/64 cols), 3 monochrome 1-bit dithering algorithms (Floyd-Steinberg, Atkinson, Threshold), CSV batch SKU sticker sheets, static and dynamic code generation for Flutter, Laravel PHP, and React/TypeScript, plus direct browser hardware printing via Web Serial, Web Bluetooth (BLE), WebUSB, and RawBT.",
+      id: "Membangun simulator struk thermal dan IDE label barcode gudang open-source tanpa backend dalam monorepo pnpm TypeScript (@thermal-studio/core + studio React 19/Vite/Zustand) dengan 21/21 unit test Vitest. Mensimulasikan lebar kolom akurat 58mm/80mm (32/42/48/64 kolom), 3 algoritma dithering monokrom 1-bit (Floyd-Steinberg, Atkinson, Threshold), cetak batch stiker SKU dari CSV, generator kode statis dan dinamis untuk Flutter, Laravel PHP, dan React/TypeScript, serta cetak langsung dari browser via Web Serial, Web Bluetooth (BLE), WebUSB, dan RawBT.",
+    },
+    tags: ["TypeScript", "React", "Vite", "ESC/POS", "TSPL2", "ZPL II", "Vitest"],
+    link: "https://faizpi.github.io/thermalstudio/",
+    repo: "https://github.com/Faizpi/thermalstudio",
+  },
+  {
     id: 7,
     year: "2026",
     org: "Community Platform",

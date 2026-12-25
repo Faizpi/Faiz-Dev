@@ -101,17 +101,30 @@ export default function ProjectDetail({ project }) {
             ))}
           </div>
 
-          {project.link && (
-            <div className="pt-2">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium"
-              >
-                <span>{t.visitProject}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+          {(project.link || project.repo) && (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium"
+                >
+                  <span>{project.repo ? t.visitDemo : t.visitProject}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium"
+                >
+                  <span>{t.visitRepo}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           )}
         </header>

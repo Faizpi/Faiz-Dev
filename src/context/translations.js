@@ -61,6 +61,8 @@ const translations = {
       backToProjects: "Back to projects",
       detailsLabel: "Project details",
       visitProject: "Open repository or live site",
+      visitDemo: "Open live demo",
+      visitRepo: "View GitHub repository",
       galleryHeading: "Screenshots & visuals",
       emptyGallery: "Screenshots for this project have not been added yet.",
       imageCaption: (title, index) => `${title}, screen ${index}`,
@@ -195,7 +197,7 @@ const translations = {
         },
         {
           label: "Frontend",
-          items: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Livewire"],
+          items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Livewire"],
         },
         {
           label: "Backend & Data",
@@ -307,6 +309,8 @@ const translations = {
       backToProjects: "Kembali ke daftar proyek",
       detailsLabel: "Detail proyek",
       visitProject: "Buka repositori atau situs",
+      visitDemo: "Buka live demo",
+      visitRepo: "Lihat repositori GitHub",
       galleryHeading: "Tangkapan layar & visual",
       emptyGallery: "Gambar proyek ini belum tersedia.",
       imageCaption: (title, index) => `${title}, gambar ${index}`,
@@ -441,7 +445,7 @@ const translations = {
         },
         {
           label: "Frontend",
-          items: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Livewire"],
+          items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Livewire"],
         },
         {
           label: "Backend & Data",

@@ -26,10 +26,10 @@ test("renders portfolio owner name and CV link without Oxford label", () => {
   expect(screen.queryByText(/oxford/i)).not.toBeInTheDocument();
 });
 
-test("renders all 16 projects in order and omits GitHub link on Hibiscus Efsya POS", () => {
+test("renders all 17 projects in order and omits GitHub link on Hibiscus Efsya POS", () => {
   render(<App />);
 
-  expect(screen.getByText("16 projects")).toBeInTheDocument();
+  expect(screen.getByText("17 projects")).toBeInTheDocument();
 
   const projectsSection = screen
     .getByRole("heading", { name: /selected projects/i })
@@ -41,6 +41,7 @@ test("renders all 16 projects in order and omits GitHub link on Hibiscus Efsya P
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
+    "Thermal Studio",
     "Bank Sampah Desa Sindangheula",
     "Super Camp Banten Merebut Garuda",
     "Hibiscus Efsya Accounting, POS & Inventory App",
@@ -82,7 +83,8 @@ test("filters projects by category including AI & ML and Tools & Plugins", () =>
   expect(screen.getByRole("heading", { name: "West Java Diabetes Clustering" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /tools & plugins/i }));
-  expect(screen.getByText("1 project")).toBeInTheDocument();
+  expect(screen.getByText("2 projects")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Thermal Studio" })).toBeInTheDocument();
   expect(
     screen.getByRole("heading", { name: "Office Previewer for Antigravity" })
   ).toBeInTheDocument();
@@ -92,7 +94,7 @@ test("filters projects by category including AI & ML and Tools & Plugins", () =>
   expect(screen.getByRole("heading", { name: "GIS Limbah Jakarta 2023-2025" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: /all/i }));
-  expect(screen.getByText("16 projects")).toBeInTheDocument();
+  expect(screen.getByText("17 projects")).toBeInTheDocument();
 });
 
 test("switches between Work, Experience, Skills, and Contact tabs", () => {
@@ -122,6 +124,20 @@ test("renders Banten Supercamp and Office Previewer detail pages from project ha
   ).toBeInTheDocument();
   expect(screen.getAllByRole("img")).toHaveLength(4);
   unmount();
+
+  window.location.hash = "#project-17";
+  const { unmount: unmountThermal } = render(<App />);
+  expect(screen.getByRole("heading", { name: "Thermal Studio" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /open live demo/i })).toHaveAttribute(
+    "href",
+    "https://faizpi.github.io/thermalstudio/"
+  );
+  expect(screen.getByRole("link", { name: /view github repository/i })).toHaveAttribute(
+    "href",
+    "https://github.com/Faizpi/thermalstudio"
+  );
+  expect(screen.getAllByRole("img")).toHaveLength(5);
+  unmountThermal();
 
   window.location.hash = "#project-14";
   render(<App />);
