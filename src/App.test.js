@@ -41,10 +41,10 @@ test("renders all 17 projects in order and omits GitHub link on Hibiscus Efsya P
     .map((heading) => heading.textContent);
 
   expect(projectTitles).toEqual([
-    "Thermal Studio",
     "Bank Sampah Desa Sindangheula",
     "Super Camp Banten Merebut Garuda",
     "Hibiscus Efsya Accounting, POS & Inventory App",
+    "Thermal Studio",
     "Hibiscusefsya Landingpage",
     "MBK Hibiscusefsya Katalog",
     "Yulia APP",

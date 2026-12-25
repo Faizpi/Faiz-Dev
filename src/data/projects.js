@@ -2,36 +2,6 @@ const PUBLIC = process.env.PUBLIC_URL || "";
 
 export const PROJECTS = [
   {
-    id: 17,
-    year: "2026",
-    org: "Open-Source Developer Tool",
-    category: "tools",
-    image: `${PUBLIC}/Thermal Studio/thumbnail.png`,
-    gallery: [
-      `${PUBLIC}/Thermal Studio/detail-project/1.png`,
-      `${PUBLIC}/Thermal Studio/detail-project/2.png`,
-      `${PUBLIC}/Thermal Studio/detail-project/3.png`,
-      `${PUBLIC}/Thermal Studio/detail-project/4.png`,
-      `${PUBLIC}/Thermal Studio/detail-project/5.png`,
-    ],
-    title: "Thermal Studio",
-    subtitle: {
-      en: "Zero-Backend Thermal Receipt, Barcode Label IDE & POS Code Generator",
-      id: "IDE Desain Struk Thermal, Label Barcode & Generator Kode POS Tanpa Backend",
-    },
-    impact: {
-      en: "3 protocols (ESC/POS, TSPL2, ZPL II) · 3 codegen targets · 4 print transports · 21/21 Vitest",
-      id: "3 protokol (ESC/POS, TSPL2, ZPL II) · 3 target codegen · 4 transport cetak · 21/21 Vitest",
-    },
-    desc: {
-      en: "Architected an open-source, zero-backend thermal receipt simulator and warehouse barcode label IDE as a pnpm TypeScript monorepo (@thermal-studio/core + React 19/Vite/Zustand studio), backed by 21/21 Vitest unit tests. Simulates hardware-accurate 58mm/80mm column wrapping (32/42/48/64 cols), 3 monochrome 1-bit dithering algorithms (Floyd-Steinberg, Atkinson, Threshold), CSV batch SKU sticker sheets, static and dynamic code generation for Flutter, Laravel PHP, and React/TypeScript, plus direct browser hardware printing via Web Serial, Web Bluetooth (BLE), WebUSB, and RawBT.",
-      id: "Membangun simulator struk thermal dan IDE label barcode gudang open-source tanpa backend dalam monorepo pnpm TypeScript (@thermal-studio/core + studio React 19/Vite/Zustand) dengan 21/21 unit test Vitest. Mensimulasikan lebar kolom akurat 58mm/80mm (32/42/48/64 kolom), 3 algoritma dithering monokrom 1-bit (Floyd-Steinberg, Atkinson, Threshold), cetak batch stiker SKU dari CSV, generator kode statis dan dinamis untuk Flutter, Laravel PHP, dan React/TypeScript, serta cetak langsung dari browser via Web Serial, Web Bluetooth (BLE), WebUSB, dan RawBT.",
-    },
-    tags: ["TypeScript", "React", "Vite", "ESC/POS", "TSPL2", "ZPL II", "Vitest"],
-    link: "https://faizpi.github.io/thermalstudio/",
-    repo: "https://github.com/Faizpi/thermalstudio",
-  },
-  {
     id: 7,
     year: "2026",
     org: "Community Platform",
@@ -75,12 +45,12 @@ export const PROJECTS = [
       id: "Dashboard Pemantauan Kesiapan Beasiswa & Mentorship Provinsi Banten",
     },
     impact: {
-      en: "4 evaluation axes · 8 SRS components · 6-month roadmap · 30s live sync",
-      id: "4 sumbu evaluasi · 8 komponen SRS · Roadmap 6 bulan · Sinkron 30 detik",
+      en: "4 evaluation axes · 8 readiness indicators · 6-month roadmap · Live cohort sync",
+      id: "4 sumbu evaluasi · 8 indikator kesiapan · Roadmap 6 bulan · Sinkron real-time",
     },
     desc: {
-      en: "Delivered an integrated real-time monitoring portal for Banten Province's global scholarship mentorship program using Laravel, Tailwind CSS, and MySQL. Evaluates student cohorts across 4 independent axes, deterministic 8-component Scholarship Readiness Score (SRS) checkpoints, Early Warning System SLA alerts, a 6-month roadmap, 30-second cohort sync, encrypted mentor document vaults with audit trails, and downloadable curriculum guides.",
-      id: "Membangun portal pemantauan real-time untuk program mentorship beasiswa luar negeri Provinsi Banten menggunakan Laravel, Tailwind CSS, dan MySQL. Mengukur kesiapan siswa melalui 4 sumbu independen, Scholarship Readiness Score (SRS) 8 komponen berbobot, alert Early Warning System berbasis SLA, roadmap 6 bulan, sinkronisasi kohort 30 detik, brankas dokumen mentor terenkripsi, dan pustaka panduan kurikulum.",
+      en: "Delivered an integrated real-time monitoring portal for Banten Province's global scholarship mentorship program using Laravel, Tailwind CSS, and MySQL. Tracks student readiness across 4 evaluation axes, 8 Scholarship Readiness Score (SRS) checkpoints, early-warning alerts, a 6-month roadmap, live cohort sync, mentor document vaults with audit logs, and downloadable curriculum guides.",
+      id: "Membangun portal pemantauan real-time untuk program mentorship beasiswa luar negeri Provinsi Banten menggunakan Laravel, Tailwind CSS, dan MySQL. Memantau kesiapan siswa lewat 4 sumbu evaluasi, 8 indikator Scholarship Readiness Score (SRS), peringatan dini, roadmap 6 bulan, sinkronisasi data real-time, arsip dokumen mentor, dan pustaka panduan kurikulum.",
     },
     tags: ["Laravel", "Tailwind CSS", "Monitoring Dashboard", "MySQL"],
     link: "https://supercamp.prov-banten.id",
@@ -104,14 +74,44 @@ export const PROJECTS = [
       id: "Sistem Akuntansi, POS, dan Inventaris Web & Mobile",
     },
     impact: {
-      en: "6 accounting reports · Multi-warehouse RBAC · Web + Flutter mobile",
-      id: "6 laporan akuntansi · RBAC multi-gudang · Web + Flutter mobile",
+      en: "6 accounting reports · Multi-warehouse roles · Web + Flutter mobile",
+      id: "6 laporan akuntansi · Akses multi-gudang · Web + Flutter mobile",
     },
     desc: {
-      en: "Unified multi-warehouse POS, batch/expiry inventory, thermal-ready documents, and 6 standard accounting reports (balance sheet, income statement, cashflow, general ledger, journal, trial balance) for a multi-tenant client by architecting Laravel, MySQL, Flutter, and REST APIs with role-based access control (RBAC) and multi-role approval workflows.",
-      id: "Menyatukan POS multi-gudang, inventaris batch/kedaluwarsa, dokumen siap cetak thermal, dan 6 laporan akuntansi standar (neraca, laba rugi, arus kas, buku besar, jurnal, neraca saldo) dalam sistem multi-tenant berarsitektur RBAC menggunakan Laravel, MySQL, Flutter, dan REST API.",
+      en: "Unified multi-warehouse POS, batch and expiry inventory tracking, thermal-ready receipts, and 6 standard accounting reports (balance sheet, income statement, cashflow, general ledger, journal, trial balance) for a multi-branch business using Laravel, MySQL, Flutter, and REST APIs with role-based permissions and approval workflows.",
+      id: "Menyatukan kasir POS multi-gudang, pencatatan stok batch/kedaluwarsa, struk siap cetak thermal, dan 6 laporan akuntansi standar (neraca, laba rugi, arus kas, buku besar, jurnal, neraca saldo) dalam sistem terpadu menggunakan Laravel, MySQL, Flutter, dan REST API dengan hak akses bertingkat.",
     },
     tags: ["Laravel", "MySQL", "Flutter", "REST API"],
+  },
+  {
+    id: 17,
+    year: "2026",
+    org: "Open-Source Developer Tool",
+    category: "tools",
+    image: `${PUBLIC}/Thermal Studio/thumbnail.png`,
+    gallery: [
+      `${PUBLIC}/Thermal Studio/detail-project/1.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/2.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/3.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/4.png`,
+      `${PUBLIC}/Thermal Studio/detail-project/5.png`,
+    ],
+    title: "Thermal Studio",
+    subtitle: {
+      en: "Browser-Based Thermal Receipt, Barcode Label Studio & POS Code Generator",
+      id: "Studio Desain Struk Thermal, Label Barcode & Generator Kode POS di Browser",
+    },
+    impact: {
+      en: "58mm/80mm receipts & SKU labels · Flutter, Laravel & React codegen · Direct USB/BT print",
+      id: "Struk 58mm/80mm & label SKU · Codegen Flutter, Laravel & React · Cetak langsung USB/BT",
+    },
+    desc: {
+      en: "Built an open-source, browser-based thermal receipt simulator and warehouse barcode label designer using TypeScript, React, and Vite with no backend required. Supports 58mm and 80mm receipt layouts, monochrome logo conversion, CSV batch SKU sticker sheets, ESC/POS, TSPL2, and ZPL II output, ready-to-use code export for Flutter, Laravel PHP, and React, plus direct printer testing via USB, Bluetooth, Serial, and Android RawBT.",
+      id: "Membangun simulator struk thermal dan desainer label barcode gudang open-source langsung di browser menggunakan TypeScript, React, dan Vite tanpa backend. Mendukung tata letak struk 58mm dan 80mm, konversi logo monokrom, cetak batch stiker SKU dari CSV, output ESC/POS, TSPL2, dan ZPL II, ekspor kode siap pakai untuk Flutter, Laravel PHP, dan React, serta cetak langsung ke printer via USB, Bluetooth, Serial, dan RawBT Android.",
+    },
+    tags: ["TypeScript", "React", "Vite", "ESC/POS", "TSPL2", "ZPL II"],
+    link: "https://faizpi.github.io/thermalstudio/",
+    repo: "https://github.com/Faizpi/thermalstudio",
   },
   {
     id: 2,
@@ -152,8 +152,8 @@ export const PROJECTS = [
       id: "Katalog Produk Bodycare Online",
     },
     impact: {
-      en: "Live product storefront · Dynamic CMS category & SKU updates",
-      id: "Katalog produksi live · Pembaruan kategori & SKU dinamis via CMS",
+      en: "Live product storefront · Dynamic CMS category & product updates",
+      id: "Katalog produksi live · Pembaruan kategori & produk dinamis via CMS",
     },
     desc: {
       en: "Built the dynamic online storefront for Hibiscusefsya bodycare products using React and Tailwind CSS, synced with a Laravel CMS backend for real-time product, category, and catalog updates.",
@@ -211,8 +211,8 @@ export const PROJECTS = [
       id: "4 mode catat · Export Excel 3 sheet · 6 tema · 100% offline",
     },
     desc: {
-      en: "Cut daily expense-logging friction in a 100% offline Flutter and SQLite app supporting 4 input modes: plain-text shorthand parser, voice dictation, Google ML Kit OCR receipt scanning, and automatic Android bank/e-wallet notification capture with OTP/promo filtering. Includes card stacks, recurring bills calendar, activity heatmaps, 3-sheet styled Excel (.xlsx) exports, 6 Light/Dark themes, 4-digit PIN lock, and Android floating bubble entry.",
-      id: "Mempercepat pencatatan keuangan harian lewat aplikasi Flutter & SQLite 100% offline dengan 4 mode input: parser teks singkat, dikte suara, scan struk Google ML Kit OCR, dan auto-catat notifikasi bank/e-wallet dengan filter OTP/promo. Dilengkapi tumpukan kartu, kalender tagihan, heatmap aktivitas, export Excel (.xlsx) 3 sheet, 6 tema Light/Dark, kunci PIN 4 digit, dan floating bubble Android.",
+      en: "Cut daily expense-logging friction in a 100% offline Flutter and SQLite app supporting 4 input modes: quick shorthand text entry, voice dictation, receipt OCR scanning, and automatic Android bank/e-wallet notification capture with OTP and promo filtering. Includes card stacks, recurring bills calendar, activity heatmaps, 3-sheet Excel (.xlsx) reports, 6 Light/Dark themes, PIN lock, and Android floating bubble entry.",
+      id: "Mempercepat pencatatan keuangan harian lewat aplikasi Flutter & SQLite 100% offline dengan 4 mode input: teks singkat, dikte suara, scan struk OCR, dan auto-catat notifikasi bank/e-wallet dengan filter OTP/promo. Dilengkapi tumpukan kartu, kalender tagihan, heatmap aktivitas, laporan Excel (.xlsx) 3 sheet, 6 tema Light/Dark, kunci PIN, dan floating bubble Android.",
     },
     tags: ["Flutter", "SQLite", "ML Kit OCR", "Speech-to-Text", "Excel Export"],
     link: "https://github.com/Faizpi/OneWallet",
@@ -239,8 +239,8 @@ export const PROJECTS = [
       id: "Tim 6 orang · Asesmen 6 bidang · 3 tier AI · 7 lencana capaian",
     },
     desc: {
-      en: "Co-built in a 6-person cross-functional DBS Coding Camp team (Team CC26-PSU008) using React, Laravel, and ML REST APIs. Features a 6-field financial assessment classifying users into 3 AI health tiers (Growth, Stable, Survival), monthly pocket budgeting, CSV export, 7 unlockable achievement badges, and AI side-hustle recommendations.",
-      id: "Dibangun bersama tim lintas fungsi 6 orang (CC26-PSU008) pada DBS Coding Camp menggunakan React, Laravel, dan ML REST API. Menyediakan asesmen keuangan 6 bidang yang mengklasifikasikan kondisi ke 3 tier AI (Growth, Stable, Survival), anggaran berbasis kantong, ekspor CSV, 7 lencana capaian, dan rekomendasi side hustle.",
+      en: "Co-built in a 6-person cross-functional DBS Coding Camp team using React, Laravel, and ML APIs. Features a 6-field financial assessment classifying users into 3 AI health tiers (Growth, Stable, Survival), monthly pocket budgeting, CSV export, 7 unlockable achievement badges, and AI side-hustle recommendations.",
+      id: "Dibangun bersama tim lintas fungsi 6 orang pada DBS Coding Camp menggunakan React, Laravel, dan ML API. Menyediakan asesmen keuangan 6 bidang yang mengklasifikasikan kondisi ke 3 tier AI (Growth, Stable, Survival), anggaran berbasis kantong, ekspor CSV, 7 lencana capaian, dan rekomendasi side hustle.",
     },
     tags: ["React", "Laravel", "REST API", "Full-Stack"],
     link: "https://github.com/Faizpi/",
@@ -257,18 +257,18 @@ export const PROJECTS = [
     ],
     title: "Kalender Haid (Pi-Cycle)",
     subtitle: {
-      en: "Offline-First Menstrual Cycle & Symptom Tracker",
-      id: "Aplikasi Pelacak Siklus & Gejala Harian Offline-First",
+      en: "Privacy-First Menstrual Cycle & Symptom Tracker",
+      id: "Aplikasi Pelacak Siklus & Gejala Harian Berbasis Privasi",
     },
     impact: {
-      en: "37 automated test suites · Offline SQLite · JSON/CSV export",
-      id: "37 rangkaian tes otomatis · Offline SQLite · Ekspor JSON/CSV",
+      en: "100% offline storage · Cycle & symptom insights · Reminders · JSON/CSV export",
+      id: "Penyimpanan 100% offline · Insight siklus & gejala · Pengingat · Ekspor JSON/CSV",
     },
     desc: {
-      en: "Engineered a privacy-first Android cycle tracker backed by 37 automated Flutter test suites using Riverpod and Drift (SQLite). Clearly separates logged cycle facts from predicted phases, with a dynamic Today ring, daily mood/flow/symptom logs, insights charts, timezone-aware local notifications, optional cloud backup, JSON/CSV export, and full privacy wipe.",
-      id: "Membangun aplikasi Android pelacak siklus haid berbasis privasi yang diuji dengan 37 rangkaian tes otomatis Flutter menggunakan Riverpod dan Drift (SQLite). Memisahkan data aktual dari prediksi fase, dilengkapi ring Hari Ini dinamis, log harian, grafik insight, pengingat lokal sadar zona waktu, backup cloud opsional, ekspor JSON/CSV, dan penghapusan data penuh.",
+      en: "Built a privacy-first Android cycle tracker using Flutter, Riverpod, and SQLite. Clearly separates logged cycle history from predicted phases, complete with a dynamic Today ring, daily mood, flow, and symptom logs, visual insights charts, timezone-aware reminders, optional cloud backup, JSON/CSV export, and one-tap privacy wipe.",
+      id: "Membangun aplikasi Android pelacak siklus haid berbasis privasi menggunakan Flutter, Riverpod, dan SQLite. Memisahkan data aktual dari prediksi fase, dilengkapi ring Hari Ini dinamis, catatan suasana hati dan gejala harian, grafik insight, pengingat otomatis, backup cloud opsional, ekspor JSON/CSV, dan penghapusan data penuh.",
     },
-    tags: ["Flutter", "Riverpod", "Drift SQLite", "Local Notifications"],
+    tags: ["Flutter", "Riverpod", "SQLite", "Local Notifications"],
     link: "https://github.com/Faizpi/Pi-Cycle",
   },
   {
@@ -312,11 +312,11 @@ export const PROJECTS = [
       id: "Pemetaan Spasial Limbah B3 Jakarta & Otomasi ArcGIS",
     },
     impact: {
-      en: "36 map plates · 2,886 units · 5 cities · 99.36%-99.75% tonnage coverage",
-      id: "36 lembar peta · 2.886 unit · 5 kota · 99,36%-99,75% cakupan tonase",
+      en: "36 print-ready maps · 2,886 reporting units · 5 Jakarta cities · 99.36%-99.75% coverage",
+      id: "36 lembar peta siap cetak · 2.886 unit · 5 kota Jakarta · Cakupan 99,36%-99,75%",
     },
     desc: {
-      en: "Automated production of 36 print-ready thematic and industry-sector maps covering 2,886 administratively allocated reporting units across Jakarta's 5 municipalities (2023-2025, 99.36%-99.75% tonnage coverage) with full source reconciliation tables using Python and ArcGIS Pro 3.4.",
+      en: "Automated production of 36 print-ready thematic and industry-sector maps covering 2,886 reporting units across Jakarta's 5 municipalities (2023-2025, 99.36%-99.75% tonnage coverage) with full source reconciliation tables using Python and ArcGIS Pro 3.4.",
       id: "Mengotomasi produksi 36 lembar peta tematik dan sebaran sektor siap cetak yang mencakup 2.886 unit pelaporan di 5 kota administrasi Jakarta (2023-2025, cakupan tonase 99,36%-99,75%) lengkap dengan tabel rekonsiliasi data sumber menggunakan Python dan ArcGIS Pro 3.4.",
     },
     tags: ["ArcGIS Pro", "Python", "Spatial Analysis", "Cartography"],
@@ -324,7 +324,7 @@ export const PROJECTS = [
   {
     id: 12,
     year: "2026",
-    org: "Antigravity MCP Plugin",
+    org: "Antigravity Plugin",
     category: "tools",
     image: `${PUBLIC}/Office Previewer/thumbnail.png`,
     gallery: [
@@ -335,18 +335,18 @@ export const PROJECTS = [
     ],
     title: "Office Previewer for Antigravity",
     subtitle: {
-      en: "Local Word, Excel, PDF & PowerPoint MCP App Plugin",
-      id: "Plugin MCP App Pratinjau Word, Excel, PDF & PowerPoint Lokal",
+      en: "Local Word, Excel, PDF & PowerPoint IDE Preview Plugin",
+      id: "Plugin Pratinjau Word, Excel, PDF & PowerPoint Lokal di IDE",
     },
     impact: {
-      en: "12 file formats · 4 Office families · 3 local file-opening flows",
-      id: "12 format berkas · 4 keluarga Office · 3 cara buka berkas lokal",
+      en: "12 file formats · Word, Excel, PDF & PowerPoint · 3 file-opening flows",
+      id: "12 format berkas · Word, Excel, PDF & PowerPoint · 3 cara buka berkas",
     },
     desc: {
-      en: "Enabled instant in-IDE preview for 12 file extensions across 4 Office families (Word, Excel/CSV, PDF, PowerPoint) directly inside Antigravity's sidepanel or full-page studio using Python, PyMuPDF, and Windows Office COM. Features 3 local file-opening flows (auto-ranked recent PC files, folder browser, native Windows picker), multi-sheet tables, text search highlights, and WCAG AA Light/Dark themes.",
-      id: "Menghadirkan pratinjau langsung di dalam IDE untuk 12 ekstensi berkas dari 4 keluarga Office (Word, Excel/CSV, PDF, PowerPoint) di sidepanel atau studio layar penuh Antigravity menggunakan Python, PyMuPDF, dan Windows Office COM. Mendukung 3 cara memilih berkas (rekomendasi otomatis berkas terbaru, penjelajah folder, picker native Windows), pencarian teks, serta tema terang dan gelap.",
+      en: "Enabled instant in-IDE preview for 12 document formats across Word, Excel/CSV, PDF, and PowerPoint directly inside Antigravity's sidepanel or full-page studio using Python, PyMuPDF, and Windows Office automation. Features recent-file recommendations, a local folder browser, native Windows file picker, multi-sheet tables, text search highlights, and Light/Dark themes.",
+      id: "Menghadirkan pratinjau langsung di dalam IDE untuk 12 format dokumen Word, Excel/CSV, PDF, dan PowerPoint di sidepanel atau studio layar penuh Antigravity menggunakan Python, PyMuPDF, dan otomasi Windows Office. Mendukung rekomendasi berkas terbaru, penjelajah folder, file picker Windows, pencarian teks, serta tema terang dan gelap.",
     },
-    tags: ["Python", "MCP App", "JavaScript", "PyMuPDF", "Windows COM"],
+    tags: ["Python", "MCP App", "JavaScript", "PyMuPDF"],
     link: "https://github.com/Faizpi/officepreviewer-antigravity",
   },
   {
@@ -387,16 +387,16 @@ export const PROJECTS = [
     ],
     title: "Yoru Vision",
     subtitle: {
-      en: "Browser-Native Digital Image Processing & Vision Lab",
+      en: "Browser-Based Digital Image Processing & Vision Lab",
       id: "Laboratorium Pengolahan Citra Digital & Computer Vision di Browser",
     },
     impact: {
-      en: "12 CV modules · 80-class COCO-SSD AI · Tesseract OCR · Zero backend",
-      id: "12 modul CV · AI COCO-SSD 80 kelas · OCR Tesseract · Tanpa backend",
+      en: "12 interactive modules · AI object detection (80 classes) · OCR text scan · Zero backend",
+      id: "12 modul interaktif · Deteksi objek AI (80 kelas) · Scan teks OCR · Tanpa backend",
     },
     desc: {
-      en: "Built a 100% browser-native digital image processing lab in Next.js 16, React 19, TypeScript, and Tailwind CSS v4 with 12 interactive modules. Combines TensorFlow.js COCO-SSD object detection (80 classes) and Tesseract.js OCR with pure TypeScript Canvas implementations of 2D FFT, Canny/Sobel/Harris edge detection, ELA forensics, LSB steganography, morphological operations, and geometric transforms.",
-      id: "Membangun laboratorium pengolahan citra digital 100% di sisi browser menggunakan Next.js 16, React 19, TypeScript, dan Tailwind CSS v4 dengan 12 modul interaktif. Menggabungkan deteksi objek TensorFlow.js COCO-SSD (80 kelas) dan OCR Tesseract.js bersama implementasi TypeScript Canvas murni untuk FFT 2D, deteksi tepi Canny/Sobel/Harris, forensik ELA, steganografi LSB, morfologi, dan transformasi geometri.",
+      en: "Built a 100% browser-based digital image processing lab in Next.js, React, TypeScript, and Tailwind CSS with 12 interactive modules. Combines TensorFlow.js object detection (80 classes) and Tesseract.js OCR with client-side image enhancement, forensic tamper inspection, edge detection, filters, frequency analysis, steganography, and geometric transforms.",
+      id: "Membangun laboratorium pengolahan citra digital 100% di sisi browser menggunakan Next.js, React, TypeScript, dan Tailwind CSS dengan 12 modul interaktif. Menggabungkan deteksi objek TensorFlow.js (80 kelas) dan OCR Tesseract.js bersama peningkatan kualitas gambar, inspeksi forensik, deteksi tepi, filter, analisis frekuensi, steganografi, dan transformasi geometri.",
     },
     tags: ["Next.js", "TypeScript", "TensorFlow.js", "Tesseract.js", "Canvas API"],
     link: "https://github.com/Faizpi/yoruvision",
@@ -414,16 +414,16 @@ export const PROJECTS = [
     ],
     title: "Diabetes Early Detection ML",
     subtitle: {
-      en: "Leakage-Free Clinical Risk Classification Pipeline",
-      id: "Pipeline Klasifikasi Risiko Dini Diabetes Bebas Kebocoran Data",
+      en: "Interactive Diabetes Risk Screening Web App",
+      id: "Aplikasi Web Skrining Risiko Dini Diabetes",
     },
     impact: {
-      en: "768 patient records · 3 classifiers · 0.8302 ROC-AUC · 74.68% accuracy",
-      id: "768 data pasien · 3 classifier · ROC-AUC 0,8302 · Akurasi 74,68%",
+      en: "768 patient records · 3 ML models · 74.68% accuracy · 0.83 ROC-AUC",
+      id: "768 data pasien · 3 model ML · Akurasi 74,68% · ROC-AUC 0,83",
     },
     desc: {
-      en: "Engineered a leakage-free scikit-learn classification pipeline and Streamlit web app on the Pima Indians Diabetes dataset (768 patients, 8 clinical features). Replaces impossible zero readings with train-split median imputation and standardization, benchmarking Gradient Boosting (0.8302 ROC-AUC, 74.68% accuracy), Random Forest, and Logistic Regression with ROC curves, confusion matrices, adjustable screening thresholds, and Altair EDA.",
-      id: "Membangun pipeline klasifikasi scikit-learn bebas data leakage dan aplikasi web Streamlit pada dataset Pima Indians Diabetes (768 pasien, 8 fitur klinis). Mengganti nilai nol fisiologis tidak valid dengan imputasi median dan standardisasi khusus data latih, membandingkan Gradient Boosting (ROC-AUC 0,8302, akurasi 74,68%), Random Forest, dan Logistic Regression lengkap dengan kurva ROC, confusion matrix, ambang skrining, dan grafik EDA Altair.",
+      en: "Built an interactive diabetes risk screening web app in Python, scikit-learn, and Streamlit trained on 768 patient records across 8 health indicators. Compares Gradient Boosting (74.68% accuracy, 0.83 ROC-AUC), Random Forest, and Logistic Regression with adjustable screening thresholds, diagnostic charts, and interactive data exploration.",
+      id: "Membangun aplikasi web skrining risiko dini diabetes menggunakan Python, scikit-learn, dan Streamlit dari 768 catatan pasien pada 8 indikator kesehatan. Membandingkan Gradient Boosting (akurasi 74,68%, ROC-AUC 0,83), Random Forest, dan Logistic Regression lengkap dengan pengaturan ambang skrining, grafik evaluasi, dan eksplorasi data interaktif.",
     },
     tags: ["Python", "scikit-learn", "Streamlit", "Altair"],
     link: "https://github.com/Faizpi/diabetes-early-detection-ml",
@@ -441,18 +441,18 @@ export const PROJECTS = [
     ],
     title: "West Java Diabetes Clustering",
     subtitle: {
-      en: "Regional K-Means Health Segmentation Dashboard",
-      id: "Dashboard Segmentasi Wilayah Diabetes Jawa Barat (K-Means)",
+      en: "Regional Health Segmentation Dashboard (West Java)",
+      id: "Dashboard Segmentasi Wilayah Diabetes Jawa Barat",
     },
     impact: {
-      en: "19 regencies/cities · 2019-2021 · 0.4041 Silhouette · 0.8905 DBI (k=3)",
-      id: "19 kabupaten/kota · 2019-2021 · Silhouette 0,4041 · DBI 0,8905 (k=3)",
+      en: "19 regencies/cities · 2019-2021 data · Interactive K-Means · CSV export",
+      id: "19 kabupaten/kota · Data 2019-2021 · K-Means interaktif · Ekspor CSV",
     },
     desc: {
-      en: "Built an interactive Streamlit and scikit-learn K-Means clustering dashboard analyzing 57 regional health records across 19 West Java regencies and cities (2019-2021) by diabetes cases, BPJS enrollment, and Puskesmas counts. Includes automatic Excel header normalization, deterministic cluster ranking, 2D PCA projection, Elbow and Silhouette curves (k=2..8), yearly regional breakdowns, and clustered CSV export.",
-      id: "Membangun dashboard clustering K-Means interaktif dengan Streamlit dan scikit-learn untuk memetakan 57 catatan kesehatan di 19 kabupaten/kota Jawa Barat (2019-2021) berdasarkan kasus diabetes, peserta BPJS, dan jumlah Puskesmas. Mendukung normalisasi header Excel otomatis, pengurutan cluster deterministik, proyeksi PCA 2D, kurva Elbow & Silhouette (k=2..8), rincian tahunan, dan ekspor CSV.",
+      en: "Built an interactive Streamlit and scikit-learn clustering dashboard analyzing regional diabetes cases, BPJS enrollment, and Puskesmas counts across 19 West Java regencies and cities (2019-2021). Includes automatic Excel cleaning, cluster comparison charts, yearly regional rankings, optimal cluster evaluation, and CSV export.",
+      id: "Membangun dashboard clustering interaktif dengan Streamlit dan scikit-learn untuk memetakan kasus diabetes, kepesertaan BPJS, dan jumlah Puskesmas di 19 kabupaten/kota Jawa Barat (2019-2021). Dilengkapi pembersihan data Excel otomatis, grafik perbandingan cluster, peringkat wilayah per tahun, evaluasi jumlah cluster optimal, dan ekspor CSV.",
     },
-    tags: ["Python", "K-Means", "scikit-learn", "Streamlit", "PCA"],
+    tags: ["Python", "K-Means", "scikit-learn", "Streamlit"],
     link: "https://github.com/Faizpi/west-java-diabetes-clustering",
   },
 ];
