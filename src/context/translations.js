@@ -7,7 +7,7 @@ const translations = {
       role: "Web, Mobile & UI/UX Developer",
       location: "Tangerang, Indonesia",
       bioPrimary:
-        "Software engineer with production experience in Flutter, Laravel, and React, specializing in offline-first mobile apps and full-stack web systems.",
+        "Software engineer with production experience in Flutter, Laravel, and React, specializing in full-stack web systems and cross-platform mobile applications.",
       bioSecondary:
         "Built real-time provincial scholarship monitoring for Banten Province, multi-warehouse RBAC POS and accounting software, and automated Python/ArcGIS pipelines, backed by enterprise internships at PT Krakatau Information Technology and PT Sumi Indo Kabel Tbk.",
       ctaLead: "View my",
@@ -44,7 +44,7 @@ const translations = {
       capabilities: [
         {
           title: "Mobile Applications",
-          desc: "Offline-first Flutter apps with SQLite/Drift, local notifications, OCR receipt scanning, and clean state architecture.",
+          desc: "Cross-platform Flutter apps with REST APIs, Firebase, local SQLite/Drift storage, OCR receipt scanning, and clean state architecture.",
         },
         {
           title: "Full-Stack Web Systems",
@@ -253,7 +253,7 @@ const translations = {
       role: "Pengembang Web, Mobile & UI/UX",
       location: "Tangerang, Indonesia",
       bioPrimary:
-        "Software engineer dengan pengalaman produksi di Flutter, Laravel, dan React, berfokus pada aplikasi mobile offline-first dan sistem web full-stack.",
+        "Software engineer dengan pengalaman produksi di Flutter, Laravel, dan React, berfokus pada sistem web full-stack dan aplikasi mobile lintas platform.",
       bioSecondary:
         "Membangun sistem pemantauan beasiswa real-time Provinsi Banten, perangkat lunak POS & akuntansi RBAC multi-gudang, serta otomasi peta Python/ArcGIS, dilengkapi pengalaman magang di PT Krakatau Information Technology dan PT Sumi Indo Kabel Tbk.",
       ctaLead: "Lihat",
@@ -290,7 +290,7 @@ const translations = {
       capabilities: [
         {
           title: "Aplikasi Mobile",
-          desc: "Aplikasi Flutter offline-first dengan SQLite/Drift, notifikasi lokal, scan struk OCR, dan arsitektur state yang rapi.",
+          desc: "Aplikasi Flutter lintas platform dengan REST API, Firebase, penyimpanan lokal SQLite/Drift, scan struk OCR, dan arsitektur state yang rapi.",
         },
         {
           title: "Sistem Web Full-Stack",
